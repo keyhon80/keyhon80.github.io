@@ -89,3 +89,44 @@ Daily site reviews. Each entry lives on a `review/YYYY-MM-DD` branch until Key H
 1. Performance: load `game.js` only when ship mode is entered, and trim the Google Fonts request.
 2. Accessibility pass on ship mode and the hero console: keyboard order, Escape to exit, reduced motion.
 3. Add the CEH Master verify link once Key Hon shares it (EC-Council credential URL).
+
+## 2026-12-06
+
+**Reviewed:** `main` after the 5 Dec chart fix merge (index, `plan/`, `assets/`). The 2026-12-05 branch is merged, so today starts from a clean `main`. Loaded the homepage in a headless browser and logged every network request. No secrets found. Every `target="_blank"` link has `rel="noopener"`. The CEH Master card already has its EC-Council Aspen verify link, so that queued item is done.
+
+**Top issues seen:**
+1. (Fixed) Performance: `game.js` (55 KB, 945 lines) downloaded and ran on every homepage visit, even though most visitors never open ship mode.
+2. Performance: three Google Fonts families (Space Grotesk, IBM Plex Sans, IBM Plex Mono) load from Google on every page, which blocks text rendering and adds two extra connections.
+3. Content: the "AI Ethics and Governance" certificate card still has a `TODO(Key)` for a verify link, so it is the only certificate without proof.
+
+**Changed:**
+- New `assets/ship-loader.js` (about 40 lines): `game.js` is only fetched the first time someone clicks a Ship mode button. Hovering or keyboard-focusing the button starts the download early, so the click still feels instant. Once `game.js` has loaded, its own click handler takes over and the loader steps aside. If the download fails, the button gets a tooltip and the next click tries again.
+- `index.html`: the `game.js` script tag is replaced by `ship-loader.js`.
+- Checked in headless Chromium: `game.js` is not requested on page load; ship mode opens by mouse click and by keyboard (Tab, Enter); closing and reopening behaves exactly like `main`.
+- Why: about 55 KB less JavaScript to download and parse on first visit, which helps Lighthouse scores and phones on mobile data. The game is unchanged for anyone who wants it.
+
+**Next queued:**
+1. Performance: trim the Google Fonts request (fewer weights) or self-host the fonts.
+2. Accessibility pass on ship mode and the hero console: keyboard order, Escape to exit, reduced motion.
+3. Add a verify link to the AI Ethics and Governance card once Key Hon shares one, or remove the TODO.
+
+## 2026-12-07
+
+**Reviewed:** `main` plus the unmerged `review/2026-12-06` branch (ship mode lazy loader). Today's branch is built on top of 2026-12-06, so it includes that change. Loaded the homepage and `plan/` in headless Chromium and logged every request. No secrets found. Every `target="_blank"` link has `rel="noopener"`.
+
+**Top issues seen:**
+1. (Fixed) Performance and privacy: every page view called fonts.googleapis.com and fonts.gstatic.com for three font families. That is two extra third-party connections before text could render in the right font, and it shares each visitor's IP address with Google.
+2. Code hygiene: html-validate reports 15 findings on `index.html` and `plan/index.html`, mostly inline `style` attributes and unescaped characters. None breaks the page, but inline styles make the theme harder to change.
+3. Content: the "AI Ethics and Governance" certificate card still has a `TODO(Key)` for a verify link.
+
+**Changed:**
+- New `assets/fonts/`: the same 7 font weights as before (Space Grotesk 500/600/700, IBM Plex Sans 400/500/600, IBM Plex Mono 500), latin subset, woff2, about 120 KB in total, from the Fontsource npm packages. All three are under the SIL Open Font License, and the licence files sit next to them.
+- `assets/style.css`: 7 `@font-face` rules at the top, with `font-display: swap` and the same latin `unicode-range` Google used. Every character on the site is inside that range.
+- `index.html` and `plan/index.html`: the Google Fonts `preconnect` and stylesheet links are replaced with `preload` hints for the two fonts above the fold (Plex Sans 400 for body text, Space Grotesk 700 for the name).
+- Checked in headless Chromium: zero external requests on `/` and `/plan/`, no 404s, no console errors, all six used weights report `loaded`, and the screenshot matches `main`. html-validate reports the same 15 pre-existing style findings before and after.
+- Why: fewer connections means faster first paint on phones, the site keeps working if Google Fonts is slow or blocked, and a security-focused portfolio that sends no visitor data to third parties is a small but real point in its favour.
+
+**Next queued:**
+1. Clear the html-validate findings: move inline styles into `assets/style.css` and escape raw characters.
+2. Accessibility pass on ship mode and the hero console: keyboard order, focus return on exit, reduced motion.
+3. Add a verify link to the AI Ethics and Governance card once Key Hon shares one, or remove the TODO.
