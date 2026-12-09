@@ -130,3 +130,49 @@ Daily site reviews. Each entry lives on a `review/YYYY-MM-DD` branch until Key H
 1. Clear the html-validate findings: move inline styles into `assets/style.css` and escape raw characters.
 2. Accessibility pass on ship mode and the hero console: keyboard order, focus return on exit, reduced motion.
 3. Add a verify link to the AI Ethics and Governance card once Key Hon shares one, or remove the TODO.
+
+## 2026-12-08
+
+**Reviewed:** `main` after the 7 Dec self-hosted fonts merge (`review/2026-12-07` has no changes left that `main` lacks, so today starts from a clean `main`). Rendered `/` and `/plan/` in headless Chromium and logged every request. No secrets found. Every `target="_blank"` link has `rel="noopener"`, and every image has alt text. From today the main goal is moving the site to Vue 3 + Vite in small daily steps.
+
+**Top issues seen:**
+1. (Done) Migration step 1: the site had no build setup, so Vue could not be added yet.
+2. SEO trade-off of step 1: the homepage text is now rendered by JavaScript, so the raw HTML only holds the head tags (title, description, share card) and a short `<noscript>` line. Google runs JavaScript, and link previews only read the head, so nothing visible breaks, but a later step should prerender the page at build time (Vue's own `vue/server-renderer`, no new dependency).
+3. Code hygiene: the 15 html-validate findings from 7 Dec (inline styles) are still open. They move with the markup into `App.vue` and are easier to fix once it is split into components.
+
+**Changed:**
+- Added `package.json` (Vue 3.5, Vite 8, `@vitejs/plugin-vue`), `package-lock.json`, `vite.config.js`, `src/main.js` and `src/App.vue`. `App.vue`'s template is the old `<body>` markup, unchanged except the footer line, which no longer says "No frameworks".
+- `index.html` keeps the `<head>` (now with `/assets/...` paths) and gets `<div id="app">`, the Vue entry script and a `<noscript>` fallback. The three plain scripts (`space.js`, `sky.js`, `ship-loader.js`) still load with `defer`, after the Vue entry, so they find the page already rendered.
+- Moved `assets/`, `carecompare/`, `plan/`, `resume.pdf`, `public-map.json` and `.nojekyll` into `public/`, which Vite copies to the site unchanged. Bundled code goes to `/build/` so it never mixes with `public/assets/`.
+- Added `.github/workflows/deploy.yml`: on every push to `main`, it runs `npm ci` and `npm run build` and deploys `dist/` to Pages. Permissions are only `contents: read`, `pages: write` and `id-token: write`; no secrets.
+- `.gitignore` now ignores `node_modules/` and `dist/`. README updated for the new deploy and preview.
+- Template whitespace is set to `preserve` so spacing between inline elements stays exactly as before.
+- Checked: `npm ci` and `npm run build` pass. In `vite preview`, `/`, `/plan/`, `/carecompare/`, `/resume.pdf`, `/assets/og-card.jpg` and `/public-map.json` all return 200. In headless Chromium, `/` and `/plan/` have no console errors, no 404s and no third-party requests; the visible text matches `main` word for word (apart from the footer line), the page height is the same (6592 px), all 43 `.reveal` blocks fade in, and ship mode still loads `game.js` only on click. Screenshots match `main`.
+- Why: Key Hon wants to learn Vue. This step adds the build and deploy pipeline without changing what visitors see, so every later step is a small Vue change on a working base.
+- Vue concept: single-file components (`.vue` files) and mounting an app with `createApp(App).mount("#app")`.
+
+**Next queued:**
+1. Components: split `App.vue` into `SiteHeader.vue` and `HeroSection.vue` in `src/components/`.
+2. Components: `MissionsSection.vue` and `CertsSection.vue`.
+3. Components: `CtfLog.vue` and `ContactSection.vue` (and the remaining sections), so `App.vue` only lists components.
+
+## 2026-12-09
+
+**Reviewed:** `main` and the two open branches. `review/2026-12-07` is already on `main`. `review/2026-12-08` (migration step 1, the Vue + Vite scaffold) is not merged yet, so today's branch is built on top of it and includes it. Merge only `review/2026-12-09`. Rendered `/` and `/plan/` from both builds in headless Chromium. No secrets found. Every `target="_blank"` link has `rel="noopener"`, and every image has alt text.
+
+**Top issues seen:**
+1. (Done) Migration step 2, part 1: `App.vue` was one 364-line template, which is hard to read and change.
+2. Reminder: before the merge that brings step 1 to `main` is pushed, GitHub Pages must be switched to "GitHub Actions" as its source (Settings > Pages), or the live site breaks until it is.
+3. Still open from 8 Dec: the homepage text is rendered by JavaScript, so a later step should prerender it at build time for search engines.
+
+**Changed:**
+- New `src/components/SiteHeader.vue` (the top bar and section links) and `src/components/HeroSection.vue` (sky canvas, name, pitch, buttons and the Navigate console). Their markup is moved from `App.vue` unchanged.
+- `App.vue` imports both in `<script setup>` and uses them as `<SiteHeader />` and `<HeroSection />`. It is now 37 lines shorter.
+- `assets/space.js` and `assets/sky.js` still find these elements by class and id, which works because the components render before those scripts run.
+- Checked: `npm ci` and `npm run build` pass. In `vite preview`, `/` and `/plan/` have no console errors, no 404s and no third-party requests. The rendered page HTML is identical to the 8 Dec build (ignoring the sun's animated position), the page height matches, the Navigate console still gets its 7 buttons, and ship mode still loads `game.js` only on click. Screenshots match.
+- Vue concept: components. A `.vue` file is a reusable piece of the page; you import it and use it like an HTML tag.
+
+**Next queued:**
+1. Components: `ProfileSection.vue` and `ExperienceSection.vue`.
+2. Components: `MissionsSection.vue` and `CertsSection.vue`.
+3. Components: `CtfLog.vue`, the crew and flight plan sections, `ContactSection.vue` and `SiteFooter.vue`, so `App.vue` only lists components.

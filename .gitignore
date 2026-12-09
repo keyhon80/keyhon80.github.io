@@ -5,3 +5,7 @@ command-center-backup.json
 *.agent-env
 .DS_Store
 Thumbs.db
+
+# Build output and installed packages (recreated by npm install / npm run build)
+node_modules/
+dist/

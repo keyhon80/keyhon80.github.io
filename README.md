@@ -2,9 +2,10 @@
 
 Live at https://keyhon80.github.io.
 
-My portfolio: a space-explorer star map where each planet is a project, followed by plain, fast sections for anyone who just wants the facts. Hand-written HTML, CSS and canvas, with no framework, no build step and no trackers.
+My portfolio: a space-explorer star map where each planet is a project, followed by plain, fast sections for anyone who just wants the facts. Being moved to Vue 3 + Vite one small step at a time (see `REVIEW_LOG.md`). Plain CSS and canvas, no trackers.
 
-- `index.html`: hero star map (`assets/sky.js`), profile and toolkit, flight log (work and education), missions, clearances (certs, training, awards), CTF log, crew (leadership), contact with hover previews
+- `index.html` + `src/`: the homepage. `src/main.js` starts Vue and `src/App.vue` holds the page markup. Hero star map (`assets/sky.js`), profile and toolkit, flight log (work and education), missions, clearances (certs, training, awards), CTF log, crew (leadership), contact with hover previews
+- `public/`: files copied into the site as they are, at the same URLs (`/assets/...`, `/plan/`, `/carecompare/`, `/resume.pdf`, `/public-map.json`)
 - `assets/game.js`: Ship mode. Hover the sun (or press "Ship mode") and a ship launches over the page itself. It chases the pointer in any direction and fires on its own; hold the mouse to stop and aim, Space to boost. The page scrolls with the ship, enemies slide out from behind panels (`.panel` and `[data-spawn]` elements), and every few kills you level up and pick one of 12 upgrades. The ship evolves at levels 4, 8 and 12, and a Warden boss arrives every 5 levels. No assets and no network requests, so it works offline. The rules (`createGame`) have no DOM, so they can be balance-tested in Node. Calm by design: no screen shake or flashing, and fewer particles under `prefers-reduced-motion`.
 - `assets/space.js`: the backdrop below the hero. Three star layers drift at different speeds as you scroll, with short faint streaks on a fast scroll, and a soft nebula eases to each section's colour. A thin progress line runs under the top bar. It only animates while the page moves and is static under `prefers-reduced-motion`.
 - `resume.pdf`: public copy of the Word résumé (2 Dec 2026), with the phone number removed. It still shows the email.
@@ -29,13 +30,16 @@ My portfolio: a space-explorer star map where each planet is a project, followed
 - [ ] Never link the Command Center artifact or include any of its private data
 
 ## Deploy: GitHub Pages
-This repo is a GitHub Pages user site, so it is served at https://keyhon80.github.io straight from the root of `main`. There is no build step and no custom domain: push to `main` and the site updates within a minute or two.
+This repo is a GitHub Pages user site, served at https://keyhon80.github.io. On every push to `main`, the workflow in `.github/workflows/deploy.yml` runs `npm ci` and `npm run build`, and publishes the `dist/` folder.
 
-1. Settings, then Pages: source is "Deploy from a branch", `main`, `/ (root)`.
+1. Settings, then Pages: source is "GitHub Actions".
 2. Keep **Enforce HTTPS** ticked.
 3. Don't add a `CNAME` file. It would move the site off keyhon80.github.io.
+4. Watch each deploy in the Actions tab.
 
-Other projects get their own repos and are linked from the Missions section. A small static demo can also live in a folder here, like `carecompare/`.
+Other projects get their own repos and are linked from the Missions section. A small static demo can also live in a folder under `public/`, like `public/carecompare/`.
 
 ## Local preview
-`npx http-server -c-1 .` from this folder, then open http://localhost:8080. (The `/plan` page fetches JSON, so opening the file directly won't work.)
+Needs Node.js LTS. Run `npm install` once, then:
+- `npm run dev`: live preview at http://localhost:5173 that reloads as you edit. In dev, open the flight plan at http://localhost:5173/plan/index.html.
+- `npm run build` then `npm run preview`: the exact site that will be deployed, at http://localhost:4173.
