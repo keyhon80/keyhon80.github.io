@@ -9,81 +9,9 @@
   <HeroSection />
 
   <main id="main">
-    <section class="block wrap" id="profile" aria-labelledby="profile-h">
-      <div class="section-head reveal">
-        <div class="hud">01 · Pilot profile</div>
-        <h2 id="profile-h">I learn how systems break so I can ship ones that don't.</h2>
-      </div>
-      <div class="profile">
-        <div class="panel bio reveal">
-          <p>I'm a first-year Information Systems student at Singapore Management University (SCIS). Before that I did a Diploma in Infocomm Security Management at Singapore Polytechnic, graduating with a 3.71 GPA.</p>
-          <p>I've worked the defensive side for real: six months as a Digital Workplace and Cyber-Security intern at Eastern Pacific Shipping, monitoring system baselines and tracing threats with SOCRadar and Microsoft EDR tools.</p>
-          <p>Most of my time now goes into two things: capture-the-flag events, where I specialise in forensics, and building AI tools that run in the real world, like an always-on Claude agent and a market analysis platform. Lately the two have merged into adversarial AI: prompt injection, agent containment and how to attack models so I can defend them.</p>
-          <p>I'm looking for internships in security, AI or fintech engineering, and I'm aiming for Forward Deployed Engineering, where building and securing the system are the same job.</p>
-        </div>
-        <div class="stats">
-          <div class="panel stat reveal"><b>CEH Master</b><span>EC-Council Certified Ethical Hacker (CEHv12), Master level, 2024</span></div>
-          <div class="panel stat reveal"><b class="mono">3.71</b><span>Diploma GPA, Infocomm Security Management, Singapore Polytechnic</span></div>
-          <div class="panel stat reveal"><b>MCFE</b><span>Magnet Certified Forensic Examiner, 2023</span></div>
-          <div class="panel stat reveal"><b class="mono">6 mo</b><span>Cyber-security internship at Eastern Pacific Shipping</span></div>
-          <div class="panel stat reveal"><b>Finalist</b><span>CDDC 2024 (DSTA) with Team Ban Mian</span></div>
-          <div class="panel stat reveal"><b class="mono">4th / 18</b><span>SMU.AI x Alibaba Cloud MuleRun Ideathon 2026</span></div>
-        </div>
-      </div>
-      <div class="kit">
-        <div class="panel reveal">
-          <h3>Technical</h3>
-          <div class="tags"><span>Ethical hacking</span><span>Digital forensics</span><span>Threat investigation</span><span>Python</span><span>JavaScript</span><span>HTML</span><span>CSS</span><span>SQL</span><span>Linux</span><span>Microsoft Office</span></div>
-        </div>
-        <div class="panel reveal">
-          <h3>How I work</h3>
-          <div class="tags"><span>Leadership</span><span>Teamwork</span><span>Communication</span><span>Adaptability</span><span>Time management</span><span>Calm under pressure</span></div>
-        </div>
-        <div class="panel reveal">
-          <h3>Languages</h3>
-          <ul class="langs"><li><b>English</b><span>Read, write and speak</span></li><li><b>Chinese</b><span>Read, write and speak</span></li><li><b>Korean</b><span>Read, write and speak</span></li></ul>
-        </div>
-      </div>
-    </section>
+    <ProfileSection />
 
-    <section class="block wrap" id="experience" aria-labelledby="experience-h">
-      <div class="section-head reveal">
-        <div class="hud">02 · Flight log</div>
-        <h2 id="experience-h">Where I've worked and studied</h2>
-      </div>
-      <div class="exp">
-        <div class="jobs">
-          <article class="panel job reveal">
-            <div class="kicker">Sep 2023 to Feb 2024 · 6 months</div>
-            <h3>Digital Workplace and Cyber-Security Intern</h3>
-            <p class="org">Eastern Pacific Shipping</p>
-            <ul>
-              <li>Kept the company's digital workplace running smoothly for staff.</li>
-              <li>Monitored and maintained system baselines, and flagged anomalies for follow-up.</li>
-              <li>Traced and investigated threats using SOCRadar and Microsoft EDR tools.</li>
-              <li>Advocated for cyber-security awareness training for users.</li>
-              <li>Evaluated candidate security solutions to strengthen the company's defences.</li>
-            </ul>
-            <div class="tags"><span>SOCRadar</span><span>Microsoft EDR</span><span>Threat intel</span><span>Baselining</span><span>Security awareness</span></div>
-          </article>
-          <article class="panel job reveal">
-            <div class="kicker">Aug 2022 to Oct 2022</div>
-            <h3>Retail Associate</h3>
-            <p class="org">Nike, IMM</p>
-            <ul>
-              <li>Recommended products to customers and kept the store in order.</li>
-              <li>Rotated across the fitting room, men's and women's footwear, men's apparel and the self-checkout counter.</li>
-            </ul>
-            <div class="tags"><span>Customer service</span><span>Teamwork</span></div>
-          </article>
-        </div>
-        <ol class="panel timeline edu reveal" aria-label="Education">
-          <li data-spawn><time>2026 to now</time><div><b>Singapore Management University</b><span>Bachelor of Science (Information Systems), School of Computing and Information Systems. Year 1.</span></div></li>
-          <li data-spawn><time>2020 to 2024</time><div><b>Singapore Polytechnic</b><span>Diploma in Infocomm Security Management, GPA 3.71. Edusave Certificate of Academic Achievement in 2022 and 2023, and 1st runner-up at S.E.E.D Code League 2021.</span></div></li>
-          <li data-spawn><time>2014 to 2019</time><div><b>Evergreen Secondary School</b><span>GCE 'O' and 'N' Levels. Edusave Scholarship 2017 to 2019, plus the EAGLES award, Student Leaders Award and Colours Award in 2019.</span></div></li>
-        </ol>
-      </div>
-    </section>
+    <ExperienceSection />
 
     <section class="block wrap" id="missions" aria-labelledby="missions-h">
       <div class="section-head reveal">
@@ -334,4 +262,6 @@
 // In <script setup>, a component you import can be used in the template straight away.
 import SiteHeader from "./components/SiteHeader.vue";
 import HeroSection from "./components/HeroSection.vue";
+import ProfileSection from "./components/ProfileSection.vue";
+import ExperienceSection from "./components/ExperienceSection.vue";
 </script>

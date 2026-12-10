@@ -176,3 +176,23 @@ Daily site reviews. Each entry lives on a `review/YYYY-MM-DD` branch until Key H
 1. Components: `ProfileSection.vue` and `ExperienceSection.vue`.
 2. Components: `MissionsSection.vue` and `CertsSection.vue`.
 3. Components: `CtfLog.vue`, the crew and flight plan sections, `ContactSection.vue` and `SiteFooter.vue`, so `App.vue` only lists components.
+
+## 2026-12-10
+
+**Reviewed:** `main` after the 9 Dec squash merge (migration step 1 plus the header and hero components). The "Deploy to GitHub Pages" workflow ran green on that commit, so the Pages source switch to GitHub Actions worked. No `review/` branches are left open. Built `main` and today's branch and rendered `/` and `/plan/` from both in headless Chromium. No secrets in the repo or the workflow. Every `target="_blank"` link has `rel="noopener"`, and every image has alt text.
+
+**Top issues seen:**
+1. (Done) Migration step 2, part 2: the Pilot profile and Flight log sections were still written out inside `App.vue`.
+2. Still open from 8 Dec: the homepage text is rendered by JavaScript, so a later step should prerender it at build time for search engines.
+3. Still open: inline `style` attributes on the mission cards (`style="justify-self:start"` on every badge). They are easier to clean up once missions are data-driven in step 3.
+
+**Changed:**
+- New `src/components/ProfileSection.vue` (section 01: bio, stats, skills, languages) and `src/components/ExperienceSection.vue` (section 02: jobs and the education timeline). Their markup is moved from `App.vue` unchanged, only re-indented.
+- `App.vue` imports both and uses `<ProfileSection />` and `<ExperienceSection />` inside `<main>`. It is 70 lines shorter.
+- Checked: `npm ci` and `npm run build` pass. In `vite preview`, `/` and `/plan/` have no console errors, no 404s and no third-party requests. The rendered `<main>` HTML is identical to `main`'s build, and the page height matches (6666 px). The only screenshot differences are the animated star canvases.
+- Vue concept: a component's template can have any root element; here each component's root is a `<section>`, so the page's HTML and the CSS that targets it do not change.
+
+**Next queued:**
+1. Components: `MissionsSection.vue` and `CertsSection.vue`.
+2. Components: `CtfLog.vue`, the crew and flight plan sections, `ContactSection.vue` and `SiteFooter.vue`, so `App.vue` only lists components.
+3. Data-driven sections (step 3): move projects into `src/data/missions.js` and render them with `v-for` and props.
