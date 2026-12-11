@@ -13,123 +13,9 @@
 
     <ExperienceSection />
 
-    <section class="block wrap" id="missions" aria-labelledby="missions-h">
-      <div class="section-head reveal">
-        <div class="hud">03 · Missions</div>
-        <h2 id="missions-h">Things I've built and am building</h2>
-        <p>Each planet in the sky above is one of these. Security decisions are part of every design, not an afterthought.</p>
-      </div>
-      <div class="missions">
-        <article class="panel mission reveal" id="m-meridian" data-planet="Meridian" data-color="#f0b660" data-orbit="2" data-size="11" style="--c:#f0b660">
-          <header><div><div class="kicker">Fintech · AI</div><h3>Meridian</h3></div><span class="planet" aria-hidden="true"></span></header>
-          <span class="badge dev" style="justify-self:start">In development</span>
-          <p>An AI-assisted stock analysis and charting platform with live market data and a Claude analysis desk.</p>
-          <ul>
-            <li>The Anthropic key never reaches the browser: requests go through a Cloudflare Worker relay.</li>
-            <li>Rate limits and a hard spend cap so a public demo can't run up a bill.</li>
-            <li>A paper-trading agent sits behind a rule-enforced risk gate, and every decision goes into a hash-chained audit trail.</li>
-          </ul>
-          <div class="tags"><span>Claude API</span><span>Cloudflare Workers</span><span>JavaScript</span><span>Market data</span></div>
-        </article>
+    <MissionsSection />
 
-        <article class="panel mission reveal" id="m-flowstate" data-planet="FlowState Bot" data-color="#7fd6ff" data-orbit="1" data-size="9" style="--c:#7fd6ff">
-          <header><div><div class="kicker">Agents · Cloud</div><h3>FlowState Bot</h3></div><span class="planet" aria-hidden="true"></span></header>
-          <span class="badge live" style="justify-self:start">Running daily</span>
-          <p>An always-on Claude agent on a free-tier cloud VM that sends my daily briefs over Telegram: a market digest, Singapore weather and air quality, and my plan for the day.</p>
-          <ul>
-            <li>Only allowlisted Telegram accounts can talk to it.</li>
-            <li>The agent can run pre-approved commands only, and tokens are rotated.</li>
-            <li>Secrets live in one env file on the VM, never in code or logs.</li>
-          </ul>
-          <div class="tags"><span>Claude Code</span><span>GCP e2-micro</span><span>Telegram Bot API</span><span>cron</span><span>Linux</span></div>
-        </article>
-
-        <article class="panel mission reveal" id="m-advai" data-planet="Adversarial AI" data-color="#ff8a78" data-orbit="3" data-size="10" style="--c:#ff8a78">
-          <header><div><div class="kicker">AI security</div><h3>Adversarial AI lab</h3></div><span class="planet" aria-hidden="true"></span></header>
-          <span class="badge" style="justify-self:start">Charted</span>
-          <p>Research and demos on attacking and defending AI systems, starting with LLM and agent security. First up: proof-of-concept notebooks for FGSM evasion attacks and label-flipping data poisoning, each paired with a defence.</p>
-          <div class="tags"><span>Python</span><span>PyTorch</span><span>Jupyter</span><span>Prompt injection</span></div>
-        </article>
-
-        <article class="panel mission reveal" id="m-acm" data-planet="Agent Containment" data-color="#b59bff" data-orbit="4" data-size="8" style="--c:#b59bff">
-          <header><div><div class="kicker">Ideathon · AI safety</div><h3>Agent Containment Monitor</h3></div><span class="planet" aria-hidden="true"></span></header>
-          <span class="badge award" style="justify-self:start">4th of 18 teams</span>
-          <p>A concept for watching what autonomous AI agents do and containing them when they step outside policy. Placed 4th of 18 teams at the SMU.AI x Alibaba Cloud MuleRun Ideathon 2026.</p>
-          <div class="tags"><span>Agent security</span><span>Monitoring</span><span>Policy</span></div>
-        </article>
-
-        <article class="panel mission reveal" id="m-carecompare" data-planet="CareCompare" data-color="#6fd3a0" data-orbit="5" data-size="8" style="--c:#6fd3a0">
-          <header><div><div class="kicker">Hackathon · Social impact</div><h3>CareCompare</h3></div><span class="planet" aria-hidden="true"></span></header>
-          <span class="badge award" style="justify-self:start">Semi-finalist</span>
-          <p>Shows Singapore patients what a treatment will actually cost them after government subsidies, and flags the schemes they qualify for but are not using. Semi-finalist at the Vibe for Good AI-for-social-impact hackathon 2026.</p>
-          <p><a href="carecompare/" target="_blank" rel="noopener">Try the prototype <span aria-hidden="true">&#8599;</span><span class="vh"> (opens in a new tab)</span></a> · <a href="https://github.com/keyhon80/Carecompare" target="_blank" rel="noopener">Source <span aria-hidden="true">&#8599;</span><span class="vh"> (opens in a new tab)</span></a></p>
-          <div class="tags"><span>AI for good</span><span>Hackathon</span><span>HTML</span><span>JavaScript</span><span>Leaflet</span></div>
-        </article>
-
-        <article class="panel mission reveal" id="m-headsup" data-planet="Heads Up" data-color="#f08cc6" data-orbit="6" data-size="7" style="--c:#f08cc6">
-          <header><div><div class="kicker">Computer vision · Game</div><h3>Heads Up</h3></div><span class="planet" aria-hidden="true"></span></header>
-          <span class="badge" style="justify-self:start">Delta Challenge 2026</span>
-          <p>A road-safety minigame driven by computer vision, built for the Delta Challenge 2026.</p>
-          <div class="tags"><span>Computer vision</span><span>Game design</span></div>
-        </article>
-      </div>
-    </section>
-
-    <section class="block wrap" id="clearances" aria-labelledby="clearances-h">
-      <div class="section-head reveal">
-        <div class="hud">04 · Clearances</div>
-        <h2 id="clearances-h">Certifications, training and awards</h2>
-      </div>
-      <div class="certs">
-        <article class="panel cert reveal" style="--c:#7fd6ff">
-          <div class="cert-head"><span class="issuer" aria-hidden="true">EC</span><div class="kicker">EC-Council · Jul 2024</div></div>
-          <h3>Certified Ethical Hacker Master (CEHv12)</h3>
-          <p>Master is awarded for passing both the CEH knowledge exam and the hands-on CEH Practical.</p>
-          <a class="verify" href="https://aspen.eccouncil.org/VerifyBadge?type=certification&amp;a=xEB+vyIE2Wap2llqt7BvSnKziyKwDem86u/cf05wG58=" target="_blank" rel="noopener">Verify on EC-Council Aspen &#8599;</a>
-        </article>
-        <article class="panel cert reveal" style="--c:#5fd0c8">
-          <div class="cert-head"><span class="issuer" aria-hidden="true">MF</span><div class="kicker">Magnet Forensics · Jun 2023 to Jun 2025</div></div>
-          <h3>Magnet Certified Forensic Examiner</h3>
-          <p>Digital evidence acquisition and analysis, the same skills behind my forensics CTF work.</p>
-          <a class="verify" href="https://drive.google.com/file/d/1Vacze6G-EXwOi_tgly7VjMhXLxNUQN9Q/view" target="_blank" rel="noopener">View certificate &#8599;</a>
-        </article>
-        <article class="panel cert reveal" style="--c:#b59bff">
-          <div class="cert-head"><span class="issuer" aria-hidden="true">AI</span><div class="kicker">Associate level · Sep 2023</div></div>
-          <h3>AI Ethics and Governance</h3>
-          <p>Responsible AI principles and governance frameworks, the starting point for my AI governance track.</p>
-          <!-- TODO(Key): add a verify link here if this certificate has one -->
-        </article>
-        <article class="panel cert reveal" style="--c:#f0b660">
-          <div class="cert-head"><span class="issuer" aria-hidden="true">AC</span><div class="kicker">Alibaba Cloud · Mar 2023</div></div>
-          <h3>Alibaba Cloud Associate: Big Data</h3>
-          <p>Data processing and analytics on Alibaba Cloud.</p>
-          <a class="verify" href="https://xuecdn2.aliyunedu.net/img_744c1d261788485a98fb046070399ed1.png" target="_blank" rel="noopener">View certificate &#8599;</a>
-        </article>
-      </div>
-      <div class="lists">
-        <div class="panel reveal">
-          <h3>Training</h3>
-          <ul class="rows">
-            <li data-spawn><b>Windows Penetration Testing Essentials</b><span>CodeRed (EC-Council) · May 2023</span></li>
-            <li data-spawn><b>Cyber Defense path</b><span>TryHackMe · Apr 2023</span></li>
-            <li data-spawn><b>Machine Learning Foundations: Calculus</b><span>LinkedIn Learning · Mar 2023</span></li>
-            <li data-spawn><b>Jr Penetration Tester path</b><span>TryHackMe · Feb 2023</span></li>
-          </ul>
-        </div>
-        <div class="panel reveal">
-          <h3>Awards</h3>
-          <ul class="rows">
-            <li data-spawn><b>4th of 18 teams</b><span>SMU.AI x Alibaba Cloud MuleRun Ideathon · 2026</span></li>
-            <li data-spawn><b>Semi-finalist</b><span>Vibe for Good hackathon · 2026</span></li>
-            <li data-spawn><b>Finalist</b><span>CDDC (DSTA), Team Ban Mian · 2024</span></li>
-            <li data-spawn><b>1st runner-up</b><span>SP S.E.E.D Code League · 2021</span></li>
-            <li data-spawn><b>Edusave Certificate of Academic Achievement</b><span>MOE · 2022 and 2023</span></li>
-            <li data-spawn><b>Edusave Scholarship</b><span>MOE · 2017 to 2019</span></li>
-            <li data-spawn><b>EAGLES Award, Student Leaders Award, Colours Award</b><span>MOE and Evergreen Secondary · 2019</span></li>
-          </ul>
-        </div>
-      </div>
-    </section>
+    <CertsSection />
 
     <section class="block wrap" id="ctf" aria-labelledby="ctf-h" data-planet="CTF log" data-color="#5fd0c8" data-orbit="7" data-size="6">
       <div class="section-head reveal">
@@ -264,4 +150,6 @@ import SiteHeader from "./components/SiteHeader.vue";
 import HeroSection from "./components/HeroSection.vue";
 import ProfileSection from "./components/ProfileSection.vue";
 import ExperienceSection from "./components/ExperienceSection.vue";
+import MissionsSection from "./components/MissionsSection.vue";
+import CertsSection from "./components/CertsSection.vue";
 </script>

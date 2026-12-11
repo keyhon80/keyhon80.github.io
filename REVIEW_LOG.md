@@ -196,3 +196,24 @@ Daily site reviews. Each entry lives on a `review/YYYY-MM-DD` branch until Key H
 1. Components: `MissionsSection.vue` and `CertsSection.vue`.
 2. Components: `CtfLog.vue`, the crew and flight plan sections, `ContactSection.vue` and `SiteFooter.vue`, so `App.vue` only lists components.
 3. Data-driven sections (step 3): move projects into `src/data/missions.js` and render them with `v-for` and props.
+
+## 2026-12-11
+
+**Reviewed:** `main` after Key Hon's 10 Dec merge ("migration to vue"), which contains the profile and experience components. `origin/review/2026-12-10` still exists but has nothing `main` lacks, so today starts from a clean `main`. Built `main` and today's branch and rendered `/` and `/plan/` from both in headless Chromium. No secrets in the repo or the workflow. Every `target="_blank"` link has `rel="noopener"`, and every image has alt text.
+
+**Top issues seen:**
+1. (Done) Migration step 2, part 3: the Missions and Clearances sections were still written out inside `App.vue`.
+2. Still open from 8 Dec: the homepage text is rendered by JavaScript, so a later step should prerender it at build time for search engines.
+3. Still open: the "AI Ethics and Governance" card has a `TODO(Key)` for a verify link, and every mission badge has an inline `style="justify-self:start"`. Both are easier to handle once the sections are data-driven in step 3.
+
+**Changed:**
+- New `src/components/MissionsSection.vue` (section 03: the six project cards) and `src/components/CertsSection.vue` (section 04: certificate cards, training and awards). Their markup is moved from `App.vue` unchanged, only re-indented.
+- `App.vue` imports both and uses `<MissionsSection />` and `<CertsSection />` inside `<main>`. It is 112 lines shorter.
+- The mission cards keep their `data-planet`, `data-color`, `data-orbit` and `data-size` attributes, so `assets/space.js` still draws one planet per project.
+- Checked: `npm ci` and `npm run build` pass. In `vite preview`, `/` and `/plan/` have no console errors, no 404s and no third-party requests. The rendered `<main>` HTML is identical to `main`'s build, the page height matches (6758 px), and all 7 planets are still found.
+- Vue concept: the component tree. `App.vue` is now mostly a list of child components, and the browser still sees one ordinary page, because each component simply renders its HTML in the place where its tag is used.
+
+**Next queued:**
+1. Components: `CtfLog.vue` and `CrewSection.vue`.
+2. Components: `FlightPlanTeaser.vue`, `ContactSection.vue` and `SiteFooter.vue`, so `App.vue` only lists components.
+3. Data-driven sections (step 3): move projects into `src/data/missions.js` and render them in `MissionsSection.vue` with `v-for` and a `MissionCard.vue` component that takes props.
