@@ -217,3 +217,24 @@ Daily site reviews. Each entry lives on a `review/YYYY-MM-DD` branch until Key H
 1. Components: `CtfLog.vue` and `CrewSection.vue`.
 2. Components: `FlightPlanTeaser.vue`, `ContactSection.vue` and `SiteFooter.vue`, so `App.vue` only lists components.
 3. Data-driven sections (step 3): move projects into `src/data/missions.js` and render them in `MissionsSection.vue` with `v-for` and a `MissionCard.vue` component that takes props.
+
+## 2026-12-12
+
+**Reviewed:** `main` (last merge: 10 Dec, profile and experience components) and the open branches. `review/2026-12-11` (missions and certifications components) is not merged yet, so today's branch is built on top of it and includes it. Merge only `review/2026-12-12`. `origin/review/2026-12-10` has nothing `main` lacks and can be deleted. Built today's branch and `review/2026-12-11` and rendered `/` and `/plan/` from both in headless Chromium. No secrets in the repo or the workflow. Every `target="_blank"` link has `rel="noopener"`, and every image has alt text.
+
+**Top issues seen:**
+1. (Done) Migration step 2, part 4: the CTF log and Crew sections were still written out inside `App.vue`.
+2. Still open from 8 Dec: the homepage text is rendered by JavaScript, so a later step should prerender it at build time for search engines.
+3. Still open: the flight plan teaser heading has an inline `style="margin-bottom:10px"`, and the comms cards set `--c` inline. Worth a tidy-up when those sections become components tomorrow.
+
+**Changed:**
+- New `src/components/CtfLog.vue` (section 05: CTF timeline and focus areas) and `src/components/CrewSection.vue` (section 06: club leadership and off-duty interests). Their markup is moved from `App.vue` unchanged, only re-indented.
+- `App.vue` imports both and uses `<CtfLog />` and `<CrewSection />` inside `<main>`. It is 50 lines shorter.
+- The CTF section keeps its `data-planet` attributes, so `assets/space.js` still draws it as a planet.
+- Checked: `npm ci` and `npm run build` pass. In `vite preview`, `/` and `/plan/` have no console errors, no 404s and no third-party requests. The rendered `<main>` HTML is identical to the `review/2026-12-11` build, and the page height matches (6758 px).
+- Vue concept: component names. A component's tag name comes from the name you import it as in `<script setup>`; multi-word names like `CtfLog` are recommended so they never clash with real HTML tags.
+
+**Next queued:**
+1. Components: `FlightPlanTeaser.vue`, `ContactSection.vue` and `SiteFooter.vue`, so `App.vue` only lists components.
+2. Data-driven sections (step 3): move projects into `src/data/missions.js` and render them in `MissionsSection.vue` with `v-for` and a `MissionCard.vue` component that takes props.
+3. Data-driven sections (step 3): move CTF results into `src/data/ctf.js` and render the timeline in `CtfLog.vue` with `v-for`.

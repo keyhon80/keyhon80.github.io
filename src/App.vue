@@ -17,61 +17,9 @@
 
     <CertsSection />
 
-    <section class="block wrap" id="ctf" aria-labelledby="ctf-h" data-planet="CTF log" data-color="#5fd0c8" data-orbit="7" data-size="6">
-      <div class="section-head reveal">
-        <div class="hud">05 · CTF log</div>
-        <h2 id="ctf-h">Capture the flag, mostly forensics</h2>
-        <p>I compete regularly in Singapore CTFs and publish writeups of what I learn on <a href="https://medium.com/@thamkeyhon" rel="me noopener">Medium</a>. TryHackMe Level 12 as <a href="https://tryhackme.com/p/Keyhon" rel="me noopener">Keyhon</a>.</p>
-      </div>
-      <div class="log">
-        <ol class="panel timeline reveal">
-          <li data-spawn><time>2026</time><div><b>TISC (CSIT)</b><span>Reached Level 4 of The InfoSecurity Challenge.</span></div></li>
-          <li data-spawn><time>2026</time><div><b>CDDC (DSTA) and GreyCTF (NUS)</b><span>Competed in both.</span></div></li>
-          <li data-spawn><time>2024</time><div><b>CDDC (DSTA)</b><span>Finalist with Team Ban Mian.</span></div></li>
-          <li data-spawn><time>2023</time><div><b>TryHackMe</b><span>Completed the Jr Penetration Tester and Cyber Defense paths, and wrote up the rooms along the way.</span></div></li>
-        </ol>
-        <div class="panel focus reveal">
-          <h3>Focus areas</h3>
-          <div class="skill"><b>Forensics</b><span>LSB steganography, memory dumps, image forensics, malware reversing and analysis</span></div>
-          <div class="skill"><b>Adversarial AI</b><span>LLM hacking and prompt injection</span></div>
-          <div class="skill"><b>Web exploitation</b><span>JWT attacks, Burp Suite, PortSwigger Web Security Academy</span></div>
-          <div class="skill"><b>Cryptography</b><span>AES, RSA</span></div>
-          <div class="skill"><b>OSINT</b><span>Open-source investigation</span></div>
-        </div>
-      </div>
-    </section>
+    <CtfLog />
 
-    <section class="block wrap" id="crew" aria-labelledby="crew-h">
-      <div class="section-head reveal">
-        <div class="hud">06 · Crew</div>
-        <h2 id="crew-h">Leadership, and life off the keyboard</h2>
-      </div>
-      <div class="crew">
-        <article class="panel job reveal">
-          <div class="kicker">Apr 2022 to Apr 2023</div>
-          <h3>Vice-President, SP Skates</h3>
-          <ul>
-            <li>Coordinated proposals for new equipment and urban skate sessions.</li>
-            <li>Set up the club's publications and built its website.</li>
-            <li>Organised and ran the Skates Competition 2023.</li>
-          </ul>
-        </article>
-        <article class="panel job reveal">
-          <div class="kicker">Apr 2022 to Apr 2023</div>
-          <h3>Vice-President, SP Mixed Martial Arts</h3>
-          <ul>
-            <li>Handled the club's administration.</li>
-            <li>Organised and ran the Annual General Meeting 2022.</li>
-            <li>Helped run a bonding camp with SP Skates and other clubs.</li>
-          </ul>
-        </article>
-        <div class="panel offduty reveal">
-          <h3>Off duty</h3>
-          <p>Maths for fun, and anything on wheels or feet: inline skating, running and cycling.</p>
-          <div class="tags"><span>Math</span><span>Inline skating</span><span>Running</span><span>Cycling</span></div>
-        </div>
-      </div>
-    </section>
+    <CrewSection />
 
     <section class="block wrap" aria-labelledby="plan-h">
       <div class="panel plan-teaser reveal">
@@ -152,4 +100,6 @@ import ProfileSection from "./components/ProfileSection.vue";
 import ExperienceSection from "./components/ExperienceSection.vue";
 import MissionsSection from "./components/MissionsSection.vue";
 import CertsSection from "./components/CertsSection.vue";
+import CtfLog from "./components/CtfLog.vue";
+import CrewSection from "./components/CrewSection.vue";
 </script>
