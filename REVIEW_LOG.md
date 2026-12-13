@@ -196,3 +196,65 @@ Daily site reviews. Each entry lives on a `review/YYYY-MM-DD` branch until Key H
 1. Components: `MissionsSection.vue` and `CertsSection.vue`.
 2. Components: `CtfLog.vue`, the crew and flight plan sections, `ContactSection.vue` and `SiteFooter.vue`, so `App.vue` only lists components.
 3. Data-driven sections (step 3): move projects into `src/data/missions.js` and render them with `v-for` and props.
+
+## 2026-12-11
+
+**Reviewed:** `main` after Key Hon's 10 Dec merge ("migration to vue"), which contains the profile and experience components. `origin/review/2026-12-10` still exists but has nothing `main` lacks, so today starts from a clean `main`. Built `main` and today's branch and rendered `/` and `/plan/` from both in headless Chromium. No secrets in the repo or the workflow. Every `target="_blank"` link has `rel="noopener"`, and every image has alt text.
+
+**Top issues seen:**
+1. (Done) Migration step 2, part 3: the Missions and Clearances sections were still written out inside `App.vue`.
+2. Still open from 8 Dec: the homepage text is rendered by JavaScript, so a later step should prerender it at build time for search engines.
+3. Still open: the "AI Ethics and Governance" card has a `TODO(Key)` for a verify link, and every mission badge has an inline `style="justify-self:start"`. Both are easier to handle once the sections are data-driven in step 3.
+
+**Changed:**
+- New `src/components/MissionsSection.vue` (section 03: the six project cards) and `src/components/CertsSection.vue` (section 04: certificate cards, training and awards). Their markup is moved from `App.vue` unchanged, only re-indented.
+- `App.vue` imports both and uses `<MissionsSection />` and `<CertsSection />` inside `<main>`. It is 112 lines shorter.
+- The mission cards keep their `data-planet`, `data-color`, `data-orbit` and `data-size` attributes, so `assets/space.js` still draws one planet per project.
+- Checked: `npm ci` and `npm run build` pass. In `vite preview`, `/` and `/plan/` have no console errors, no 404s and no third-party requests. The rendered `<main>` HTML is identical to `main`'s build, the page height matches (6758 px), and all 7 planets are still found.
+- Vue concept: the component tree. `App.vue` is now mostly a list of child components, and the browser still sees one ordinary page, because each component simply renders its HTML in the place where its tag is used.
+
+**Next queued:**
+1. Components: `CtfLog.vue` and `CrewSection.vue`.
+2. Components: `FlightPlanTeaser.vue`, `ContactSection.vue` and `SiteFooter.vue`, so `App.vue` only lists components.
+3. Data-driven sections (step 3): move projects into `src/data/missions.js` and render them in `MissionsSection.vue` with `v-for` and a `MissionCard.vue` component that takes props.
+
+## 2026-12-12
+
+**Reviewed:** `main` (last merge: 10 Dec, profile and experience components) and the open branches. `review/2026-12-11` (missions and certifications components) is not merged yet, so today's branch is built on top of it and includes it. Merge only `review/2026-12-12`. `origin/review/2026-12-10` has nothing `main` lacks and can be deleted. Built today's branch and `review/2026-12-11` and rendered `/` and `/plan/` from both in headless Chromium. No secrets in the repo or the workflow. Every `target="_blank"` link has `rel="noopener"`, and every image has alt text.
+
+**Top issues seen:**
+1. (Done) Migration step 2, part 4: the CTF log and Crew sections were still written out inside `App.vue`.
+2. Still open from 8 Dec: the homepage text is rendered by JavaScript, so a later step should prerender it at build time for search engines.
+3. Still open: the flight plan teaser heading has an inline `style="margin-bottom:10px"`, and the comms cards set `--c` inline. Worth a tidy-up when those sections become components tomorrow.
+
+**Changed:**
+- New `src/components/CtfLog.vue` (section 05: CTF timeline and focus areas) and `src/components/CrewSection.vue` (section 06: club leadership and off-duty interests). Their markup is moved from `App.vue` unchanged, only re-indented.
+- `App.vue` imports both and uses `<CtfLog />` and `<CrewSection />` inside `<main>`. It is 50 lines shorter.
+- The CTF section keeps its `data-planet` attributes, so `assets/space.js` still draws it as a planet.
+- Checked: `npm ci` and `npm run build` pass. In `vite preview`, `/` and `/plan/` have no console errors, no 404s and no third-party requests. The rendered `<main>` HTML is identical to the `review/2026-12-11` build, and the page height matches (6758 px).
+- Vue concept: component names. A component's tag name comes from the name you import it as in `<script setup>`; multi-word names like `CtfLog` are recommended so they never clash with real HTML tags.
+
+**Next queued:**
+1. Components: `FlightPlanTeaser.vue`, `ContactSection.vue` and `SiteFooter.vue`, so `App.vue` only lists components.
+2. Data-driven sections (step 3): move projects into `src/data/missions.js` and render them in `MissionsSection.vue` with `v-for` and a `MissionCard.vue` component that takes props.
+3. Data-driven sections (step 3): move CTF results into `src/data/ctf.js` and render the timeline in `CtfLog.vue` with `v-for`.
+
+## 2026-12-13
+
+**Reviewed:** `main` (last merge: 10 Dec, profile and experience components) and the open branches. `review/2026-12-11` and `review/2026-12-12` are not merged yet; `review/2026-12-12` already contains `review/2026-12-11`, so today's branch is built on top of `review/2026-12-12` and includes both. Merge only `review/2026-12-13`. `origin/review/2026-12-10` has nothing `main` lacks. Built today's branch and `review/2026-12-12` and rendered `/` and `/plan/` from both in headless Chromium. No secrets in the repo or the workflow. Every `target="_blank"` link has `rel="noopener"`, and every image has alt text.
+
+**Top issues seen:**
+1. (Done) Migration step 2, last part: the Flight plan teaser, Comms section and footer were still written out inside `App.vue`.
+2. Still open from 8 Dec: the homepage text is rendered by JavaScript, so a later step should prerender it at build time for search engines.
+3. Still open: inline styles (`style="margin-bottom:10px"` on the flight plan heading, `--c` colours on the comms cards, `justify-self:start` on mission badges). The comms colours and badges become props or data in step 3.
+
+**Changed:**
+- New `src/components/FlightPlanTeaser.vue` (section 07), `src/components/ContactSection.vue` (section 08: the five contact cards) and `src/components/SiteFooter.vue`. Their markup is moved from `App.vue` unchanged, only re-indented.
+- `App.vue` now only lists components: the skip link, the backdrop and eleven component tags. It is 78 lines shorter. Migration step 2 is complete.
+- Checked: `npm ci` and `npm run build` pass. In a local server, `/` and `/plan/` have no console errors, no 404s and no third-party requests. The rendered `<main>` and footer HTML match the `review/2026-12-12` build (the only difference is Vue writing `margin-bottom: 10px` with a space), and the page height matches (6758 px).
+- Vue concept: template-only components. A `.vue` file with just a `<template>` block is still a full component; you add `<script setup>` only when it needs data or logic.
+
+**Next queued:**
+1. Data-driven sections (step 3): move projects into `src/data/missions.js` and render them in `MissionsSection.vue` with `v-for` and a `MissionCard.vue` component that takes props.
+2. Data-driven sections (step 3): move CTF results into `src/data/ctf.js` and render the timeline in `CtfLog.vue` with `v-for`.
+3. Data-driven sections (step 3): move the contact cards into `src/data/contacts.js` and pass each card's colour as a prop instead of an inline style.
