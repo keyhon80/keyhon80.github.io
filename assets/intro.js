@@ -111,6 +111,17 @@
   try { R = makeRenderer(canvas, el.dataset.skater); } catch (e) { R = null; }
   if (!R) el.classList.add("nogl");
 
+  // For checking the look: ?intro&introframe=3.5 shows a still of that moment (seconds after the bang).
+  const hold = /[?&]introframe=([\d.]+)/.exec(location.search);
+  if (hold && R) {
+    const ht = parseFloat(hold[1]);
+    state = "still";
+    el.classList.add("play", "banged");
+    if (ht >= TITLE) showTitle();
+    R.render(ht);
+    setTimeout(() => R.render(ht), 800); // again once the skater image has loaded
+  }
+
   // ------------------------------------------------------------------------------------------
   // WebGL renderer
   function makeRenderer(canvas, skaterSrc) {
