@@ -16,6 +16,7 @@
 .pv button { font: 600 15px var(--font-body); padding: 12px 20px; border-radius: 999px; border: 1px solid var(--accent); background: var(--accent); color: var(--on-accent); cursor: pointer; min-height: 44px; }
 .pv small { display: block; margin-top: 16px; color: var(--dim); font-size: 13px; }
 #intro[data-gl-error]::after { content: "WebGL: " attr(data-gl-error); position: absolute; left: 8px; top: 8px; right: 8px; color: #f88; font: 12px monospace; white-space: pre-wrap; }
+#intro.nogl::after { content: "no WebGL in this browser"; position: absolute; left: 8px; top: 8px; color: #f88; font: 12px monospace; }
 </style>
 </head>
 <body>
