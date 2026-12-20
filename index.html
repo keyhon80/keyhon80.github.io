@@ -22,12 +22,32 @@
 <link rel="preload" href="/assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/style.css">
-<script>document.documentElement.classList.add("js");</script>
+<link rel="stylesheet" href="/assets/intro.css">
+<script>
+document.documentElement.classList.add("js");
+// The intro (assets/intro.js) plays on the first page load of a visit. It is skipped for links to a
+// section (#missions etc.) and for repeat loads. Add ?intro to the address to see it again.
+try { if (/[?&]intro\b/.test(location.search) || (!location.hash && !sessionStorage.getItem("kh-intro"))) document.documentElement.classList.add("intro-on"); } catch (e) {}
+</script>
 </head>
 <body>
+<!-- Cinematic intro: a dot that becomes a Big Bang and a spiral galaxy. See assets/intro.js. -->
+<div id="intro" data-skater="assets/intro-skater.svg">
+  <canvas class="intro-gl" aria-hidden="true"></canvas>
+  <button class="intro-dot" type="button" aria-label="Play the intro"><span class="intro-core"></span></button>
+  <p class="intro-hint" aria-hidden="true"><span class="hover">Hover the dot</span><span class="tap">Tap the dot</span></p>
+  <div class="intro-title" aria-hidden="true">
+    <div class="hud">Explorer log · Singapore</div>
+    <h2>Key Hon</h2>
+    <p>Security · AI · Inline skating</p>
+  </div>
+  <button class="intro-enter" type="button" hidden>Enter</button>
+  <button class="intro-skip" type="button">Skip intro</button>
+</div>
 <!-- Vue renders src/App.vue into this div (see src/main.js). -->
 <div id="app"></div>
 <noscript><p class="panel" style="padding:20px;margin:18px">Key Hon: security-minded engineer building AI systems that are safe to deploy. This page needs JavaScript. You can still read my <a href="/resume.pdf">résumé</a> or my code on <a href="https://github.com/keyhon80">GitHub</a>.</p></noscript>
+<script src="/assets/intro.js" defer></script>
 <script type="module" src="/src/main.js"></script>
 <!-- Plain scripts in public/assets/. They run after Vue has put the page on screen,
      because module and defer scripts run in the order they appear. -->

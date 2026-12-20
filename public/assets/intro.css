@@ -1,0 +1,77 @@
+/* Cinematic intro (assets/intro.js). Hidden unless the inline script in index.html adds
+   .intro-on to <html>, so visitors without JavaScript never see it. */
+#intro { display: none; }
+.intro-on #intro, #intro.out { display: block; position: fixed; inset: 0; z-index: 1000; background: #000; color: #fff; overflow: hidden; }
+.intro-on body { overflow: hidden; }
+#intro.out { opacity: 0; transition: opacity 1s ease; pointer-events: none; }
+#intro.out.fast { transition-duration: .35s; }
+.intro-gl { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+
+/* The dot. The button is large so it is easy to hover or tap; the light in it is small. */
+.intro-dot { position: absolute; left: 50%; top: 50%; width: 120px; height: 120px; margin: -60px 0 0 -60px; padding: 0; border: 0; border-radius: 50%;
+  background: transparent; cursor: pointer; display: grid; place-items: center; -webkit-tap-highlight-color: transparent; }
+.intro-dot:focus-visible { outline: 1px dashed rgba(127, 214, 255, .7); outline-offset: 4px; }
+.intro-core { width: 12px; height: 12px; border-radius: 50%; background: #fff;
+  box-shadow: 0 0 6px 2px #fff, 0 0 18px 6px rgba(60, 230, 255, .8), 0 0 44px 16px rgba(255, 60, 210, .4);
+  animation: intro-pulse 2.4s ease-in-out infinite; }
+.intro-dot::before, .intro-dot::after { content: ""; position: absolute; border-radius: 50%; border: 1px solid; }
+.intro-dot::before { inset: 34px; border-color: rgba(127, 214, 255, .5) transparent rgba(127, 214, 255, .5) transparent; animation: intro-spin 3s linear infinite; }
+.intro-dot::after { inset: 18px; border-color: transparent rgba(255, 80, 220, .4) transparent rgba(255, 80, 220, .4); animation: intro-spin 4.6s linear infinite reverse; }
+.intro-dot:hover .intro-core, .intro-dot:focus-visible .intro-core { animation-duration: .9s; }
+@keyframes intro-pulse { 50% { transform: scale(1.4); } }
+@keyframes intro-spin { to { transform: rotate(1turn); } }
+
+/* Hover or tap: the dot collapses into a point, then the canvas takes over */
+#intro.play .intro-dot { pointer-events: none; }
+#intro.play .intro-core { animation: intro-charge .45s cubic-bezier(.7, 0, 1, .5) forwards; }
+#intro.play .intro-dot::before, #intro.play .intro-dot::after { animation: intro-implode .45s ease-in forwards; }
+#intro.banged .intro-dot { visibility: hidden; }
+@keyframes intro-charge {
+  0% { transform: scale(1.4); }
+  80% { transform: scale(.35); box-shadow: 0 0 10px 4px #fff, 0 0 40px 18px rgba(60, 230, 255, 1), 0 0 90px 40px rgba(255, 60, 210, .7); }
+  100% { transform: scale(3); opacity: 0; }
+}
+@keyframes intro-implode { to { transform: scale(0) rotate(.5turn); opacity: 0; } }
+
+.intro-hint { position: absolute; left: 0; right: 0; top: calc(50% + 80px); margin: 0; text-align: center;
+  font: 500 12px var(--font-mono); letter-spacing: .32em; text-transform: uppercase; color: rgba(200, 230, 255, .6);
+  animation: intro-breathe 3s ease-in-out infinite; }
+.intro-hint .tap { display: none; }
+@media (hover: none) { .intro-hint .hover { display: none; } .intro-hint .tap { display: inline; } }
+#intro.play .intro-hint { opacity: 0; animation: none; transition: opacity .2s; }
+@keyframes intro-breathe { 50% { color: rgba(200, 230, 255, .95); } }
+
+/* Title, then the button into the site */
+.intro-title { position: absolute; left: 0; right: 0; bottom: 17vh; text-align: center; pointer-events: none; opacity: 0; padding: 0 16px; }
+.intro-title .hud { color: rgba(127, 214, 255, .9); }
+.intro-title h2 { margin: 10px 0 0; font: 700 clamp(46px, 10vw, 128px)/1 var(--font-display); letter-spacing: .14em; text-transform: uppercase; color: #fff;
+  text-shadow: -3px 0 rgba(0, 240, 255, .85), 3px 0 rgba(255, 40, 200, .85), 0 0 30px rgba(120, 220, 255, .55); }
+.intro-title p { margin: 14px 0 0; font: 500 13px var(--font-mono); letter-spacing: .3em; text-transform: uppercase; color: rgba(215, 230, 255, .88); }
+#intro.titled .intro-title { opacity: 1; }
+#intro.titled .intro-title h2 { animation: intro-title 1.5s cubic-bezier(.2, .7, .2, 1) both; }
+#intro.titled .intro-title .hud, #intro.titled .intro-title p { animation: intro-fade 1.2s .5s both; }
+@keyframes intro-title { from { opacity: 0; letter-spacing: .6em; filter: blur(12px); } to { opacity: 1; letter-spacing: .14em; filter: blur(0); } }
+@keyframes intro-fade { from { opacity: 0; transform: translateY(8px); } }
+
+.intro-enter, .intro-skip { position: absolute; font: 500 12px var(--font-mono); letter-spacing: .22em; text-transform: uppercase; cursor: pointer;
+  border-radius: 999px; padding: 11px 18px; color: rgba(225, 238, 255, .85); background: rgba(8, 12, 28, .55);
+  border: 1px solid rgba(127, 214, 255, .35); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.intro-enter:hover, .intro-skip:hover { color: #fff; border-color: #7fd6ff; }
+.intro-skip { right: max(18px, env(safe-area-inset-right)); bottom: max(18px, env(safe-area-inset-bottom)); }
+.intro-enter { left: 50%; bottom: calc(17vh - 70px); transform: translateX(-50%); color: #06101c; background: #7fd6ff; border-color: #7fd6ff; animation: intro-fade .8s 1s both; }
+.intro-enter:hover { color: #06101c; background: #b5e8ff; }
+.intro-enter[hidden] { display: none; }
+
+/* No WebGL: a CSS burst stands in for the canvas */
+#intro.nogl .intro-gl { display: none; }
+#intro.nogl.play::before { content: ""; position: absolute; left: 50%; top: 50%; width: 160vmax; height: 160vmax; margin: -80vmax 0 0 -80vmax; border-radius: 50%;
+  background: radial-gradient(circle, #fff 0, rgba(120, 235, 255, .9) 4%, rgba(255, 60, 210, .55) 12%, rgba(70, 20, 140, .35) 26%, transparent 55%);
+  animation: intro-burst 3.4s cubic-bezier(.1, .8, .2, 1) .45s both; }
+@keyframes intro-burst { from { transform: scale(0) rotate(0); opacity: 1; } to { transform: scale(1) rotate(40deg); opacity: .55; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .intro-core, .intro-dot::before, .intro-dot::after, .intro-hint { animation: none; }
+  #intro.play .intro-core, #intro.play .intro-dot::before, #intro.play .intro-dot::after { animation: none; opacity: 0; }
+  #intro.titled .intro-title h2, #intro.titled .intro-title .hud, #intro.titled .intro-title p, .intro-enter, #intro.nogl.play::before { animation: none; }
+  #intro.out { transition-duration: .3s; }
+}
