@@ -108,7 +108,7 @@
   enter.addEventListener("click", () => finish(false));
   window.addEventListener("keydown", onKey);
 
-  try { R = makeRenderer(canvas, el.dataset.skater); } catch (e) { R = null; }
+  try { R = makeRenderer(canvas, el.dataset.skater); } catch (e) { R = null; el.dataset.glError = String(e && e.message || e).slice(0, 300); }
   if (!R) el.classList.add("nogl");
 
   // For checking the look: ?intro&introframe=3.5 shows a still of that moment (seconds after the bang).
