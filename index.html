@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio intro preview</title>
+<meta name="claude:search" content="Preview of a cinematic intro for a personal portfolio site. A glowing dot in the middle of a black screen bursts into a neon Big Bang when you hover or tap it, settles into a swirling cyan and magenta spiral galaxy with a skater riding an arm, then fades into the site's first screen.">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/intro.css">
+<script>document.documentElement.classList.add("js", "intro-on");</script>
+<style>
+.pv { min-height: 100vh; display: grid; place-items: center; text-align: center; padding: 40px 20px;
+  background: radial-gradient(ellipse 60% 50% at 70% 20%, rgba(120,90,230,.18), transparent 70%), radial-gradient(ellipse 50% 40% at 15% 85%, rgba(40,170,210,.12), transparent 70%), #04060d; }
+.pv h1 { font-size: clamp(44px, 8vw, 92px); margin: 14px 0; }
+.pv .lede { max-width: 640px; margin: 0 auto 22px; color: var(--muted); }
+.pv button { font: 600 15px var(--font-body); padding: 12px 20px; border-radius: 999px; border: 1px solid var(--accent); background: var(--accent); color: var(--on-accent); cursor: pointer; min-height: 44px; }
+.pv small { display: block; margin-top: 16px; color: var(--dim); font-size: 13px; }
+</style>
+</head>
+<body>
+<div id="intro" data-skater="assets/intro-skater.svg">
+  <canvas class="intro-gl" aria-hidden="true"></canvas>
+  <button class="intro-dot" type="button" aria-label="Play the intro"><span class="intro-core"></span></button>
+  <p class="intro-hint" aria-hidden="true"><span class="hover">Hover the dot</span><span class="tap">Tap the dot</span></p>
+  <div class="intro-title" aria-hidden="true">
+    <div class="hud">Explorer log · Singapore</div>
+    <h2>Key Hon</h2>
+    <p>Security · AI · Inline skating</p>
+  </div>
+  <button class="intro-enter" type="button" hidden>Enter</button>
+  <button class="intro-skip" type="button">Skip intro</button>
+</div>
+<div id="app">
+  <section class="pv">
+    <div>
+      <div class="hud">Explorer log · Singapore · 1.35°N 103.82°E</div>
+      <h1>Key Hon</h1>
+      <p class="lede">Your site's first screen appears here once the intro ends. This preview only shows the intro; the real page behind it is unchanged.</p>
+      <button type="button" onclick="location.reload()">Replay intro</button>
+      <small>Preview of the review branch. Nothing is live.</small>
+    </div>
+  </section>
+</div>
+<script src="assets/intro.js"></script>
+</body>
+</html>
