@@ -258,3 +258,22 @@ Daily site reviews. Each entry lives on a `review/YYYY-MM-DD` branch until Key H
 1. Data-driven sections (step 3): move projects into `src/data/missions.js` and render them in `MissionsSection.vue` with `v-for` and a `MissionCard.vue` component that takes props.
 2. Data-driven sections (step 3): move CTF results into `src/data/ctf.js` and render the timeline in `CtfLog.vue` with `v-for`.
 3. Data-driven sections (step 3): move the contact cards into `src/data/contacts.js` and pass each card's colour as a prop instead of an inline style.
+
+## 2026-12-22 (redesign: the experience direction)
+
+**Context:** Key Hon asked to keep going in the "experience" direction of the Big Bang intro, make the page more focused and minimal, lead with his strongest grades and awards as visitors scroll, and add photos of him during each activity. Built on `review/2026-12-20-intro` with `review/2026-12-19-heads-up` merged in, so merge only `review/experience-redesign`.
+
+**Changed:**
+- New order: hero, Highlights, Journey, Work, Credentials, About, Contact. Profile, Flight log, Missions, Clearances, CTF log, Crew and the flight plan teaser are folded into these; the flight plan stays in the nav and footer.
+- Highlights: one result per screen (3.71 GPA, CEH Master, CDDC 2024 finalist, 4th of 18 at the MuleRun Ideathon, SMUX Skating president 2027, TISC 2026 Level 4), a sticky rail that tracks where you are, a count-up on numbers, and scroll-driven reveals (`animation-timeline: view()`, falling back to the usual `.reveal` fade). Smaller wins sit in an "Also" list.
+- Fewer boxes: hairlines and space instead of panels in the new sections. Sky planets, "Fly to mission" (`.mission` rows) and ship mode spawns (`data-spawn`) still work.
+- Content moved into `src/data/*.js` and rendered with `v-for` (migration step 3).
+- `PhotoFrame.vue`: one photo per highlight and journey chapter. Empty frames are hidden on the live site; `?slots` shows them. No photos yet.
+- `assets/space.js`: nebula tints for the new section ids.
+- Checked: `npm run build` passes. Rendered in headless Chromium at 1440 and 390 px with no console errors or 404s, no sideways overflow, and all 7 planets found.
+
+**Next queued:**
+1. Add Key Hon's photos (resized, EXIF stripped) to `public/assets/photos/` and set `photo.src` in the data files.
+2. Prerender the homepage text at build time for search engines (open since 8 Dec).
+3. Update `og:description` once the new wording settles.
+

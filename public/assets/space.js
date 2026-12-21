@@ -20,7 +20,7 @@
     { speed: 0.32, size: 1.7, alpha: 0.8, share: 0.18 }
   ];
   // Nebula colour per section, matching each section's accent on the page
-  const TINT = { profile: "#7fd6ff", experience: "#b59bff", missions: "#f0b660", clearances: "#6fd3a0", ctf: "#5fd0c8", crew: "#f08cc6", comms: "#7fd6ff" };
+  const TINT = { highlights: "#7fd6ff", journey: "#b59bff", work: "#f0b660", credentials: "#6fd3a0", about: "#f08cc6", comms: "#7fd6ff" };
   const CLOUDS = [[0.84, 0.28, 0.6, 0.13], [0.1, 0.76, 0.55, 0.09], [0.55, 1.05, 0.45, 0.06]]; // x, y, radius (x viewport height), alpha
 
   let w = 0, h = 0, dpr = 1, stars = [], sections = [], raf = 0, lastY = window.scrollY, vel = 0, measureTimer = 0;

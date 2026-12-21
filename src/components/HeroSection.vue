@@ -9,16 +9,11 @@
     <div class="hero-inner">
       <div class="hud">Explorer log · Singapore · 1.35°N 103.82°E</div>
       <h1><span>Key Hon</span></h1>
-      <p class="lede">Security-minded engineer building AI systems that are safe to deploy. Information Systems at SMU, CEH Master, former cyber-security intern, and a regular in Singapore CTFs.</p>
-      <div class="coords">
-        <span>Heading <b>Forward Deployed Engineering</b></span>
-        <span>Also <b>AI security · AI governance</b></span>
-      </div>
+      <p class="lede">Security-minded engineer building AI systems that are safe to deploy. Information Systems at SMU.</p>
       <div class="cta">
-        <a class="btn primary" href="#missions">View missions</a>
-        <a class="btn" href="resume.pdf" download>Download résumé</a>
-        <a class="btn" href="plan/">Flight plan</a>
-        <button class="btn" type="button" data-play>Ship mode</button>
+        <a class="btn primary" href="#highlights">Scroll the highlights <span aria-hidden="true">&#8595;</span></a>
+        <a class="btn" href="resume.pdf" download>Résumé</a>
+        <button class="btn ghost" type="button" data-play>Ship mode</button>
       </div>
       <div class="console" id="console" role="group" aria-label="Fly to a mission"><span class="hud">Navigate</span></div>
     </div>

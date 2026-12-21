@@ -1,8 +1,8 @@
-<!-- Section 08, "Comms": contact links (LinkedIn, GitHub, Medium, TryHackMe, résumé). -->
+<!-- Section 06, "Comms": contact links (LinkedIn, GitHub, Medium, TryHackMe, résumé). -->
 <template>
   <section class="block wrap" id="comms" aria-labelledby="comms-h">
     <div class="section-head reveal">
-      <div class="hud">08 · Comms</div>
+      <div class="hud">06 · Contact</div>
       <h2 id="comms-h">Open a channel</h2>
       <p>Internships in security, AI or fintech engineering, CTF teams, or anything on this page: I'd like to hear from you.</p>
     </div>
