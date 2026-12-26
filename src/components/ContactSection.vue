@@ -1,6 +1,7 @@
 <!-- Section 06, "Comms": contact links (LinkedIn, GitHub, Medium, TryHackMe, résumé). -->
 <template>
-  <section class="block wrap" id="comms" aria-labelledby="comms-h">
+  <section class="block" id="comms" aria-labelledby="comms-h">
+    <div class="wrap">
     <div class="section-head reveal">
       <div class="hud">06 · Contact</div>
       <h2 id="comms-h">Open a channel</h2>
@@ -48,6 +49,7 @@
         </span>
         <span>Résumé</span><b>Download PDF</b><small>Updated Dec 2026</small>
       </a>
+    </div>
     </div>
   </section>
 </template>

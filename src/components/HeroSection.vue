@@ -7,13 +7,13 @@
     <button class="sun-launch" id="sun-launch" type="button" data-play data-from="sun">Enter ship mode</button>
     <aside class="readout" id="readout" hidden aria-live="polite"></aside>
     <div class="hero-inner">
-      <div class="hud">Explorer log · Singapore · 1.35°N 103.82°E</div>
+      <div class="hud">Explorer log · Singapore<span class="wide-only"> · 1.35°N 103.82°E</span></div>
       <h1><span>Key Hon</span></h1>
       <p class="lede">Security-minded engineer building AI systems that are safe to deploy. Information Systems at SMU.</p>
       <div class="cta">
         <a class="btn primary" href="#highlights">Scroll the highlights <span aria-hidden="true">&#8595;</span></a>
         <a class="btn" href="resume.pdf" download>Résumé</a>
-        <button class="btn ghost" type="button" data-play>Ship mode</button>
+        <button class="btn ghost wide-only" type="button" data-play>Ship mode</button>
       </div>
       <div class="console" id="console" role="group" aria-label="Fly to a mission"><span class="hud">Navigate</span></div>
     </div>

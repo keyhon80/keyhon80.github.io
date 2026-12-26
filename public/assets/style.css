@@ -97,11 +97,19 @@ html, body { overflow-x: clip; } /* last line of defence; layout itself should n
 .console button { font: 500 13px var(--font-body); color: var(--muted); background: rgba(10, 14, 30, 0.75); border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; cursor: pointer; display: inline-flex; align-items: center; gap: 7px; }
 .console button i { width: 9px; height: 9px; border-radius: 50%; background: var(--c); box-shadow: 0 0 8px var(--c); }
 .console button:hover, .console button[aria-pressed="true"] { color: var(--ink); border-color: var(--c); }
-.readout { position: absolute; z-index: 2; right: 20px; top: 20px; width: min(300px, calc(100% - 40px)); background: rgba(10, 14, 30, 0.82); border: 1px solid var(--line-bright); border-radius: 12px; padding: 14px 16px; display: grid; gap: 6px; font-size: 14px; color: #c9d1ea; }
+.readout { position: absolute; z-index: 5; right: 20px; top: 20px; width: min(300px, calc(100% - 40px)); background: var(--panel-solid); box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5); border: 1px solid var(--line-bright); border-radius: 12px; padding: 14px 16px; display: grid; gap: 6px; font-size: 14px; color: #c9d1ea; }
 .readout[hidden] { display: none; }
 .readout h3 { font-size: 18px; color: var(--ink); }
 .readout a { font-weight: 600; }
-@media (max-width: 720px) { .readout { top: auto; bottom: 12px; right: 12px; left: 12px; width: auto; } }
+@media (max-width: 720px) { .readout { top: 12px; right: 12px; left: 12px; width: auto; } }
+/* Phones: the sky gets its own space above the text, so the planets and the words never overlap */
+@media (max-width: 760px) {
+  .hero { min-height: 0; align-items: start; }
+  .hero-inner { padding-top: clamp(230px, 40vh, 330px); padding-bottom: 32px; gap: 14px; }
+  .hero h1 { font-size: clamp(40px, 12vw, 56px); }
+  .hero .cta .btn { padding: 10px 16px; }
+  .wide-only { display: none; }
+}
 
 /* ---------- Sections ---------- */
 section.block { padding: 96px 0 0; scroll-margin-top: 60px; }

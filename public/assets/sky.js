@@ -39,12 +39,17 @@
     canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     const narrow = w < 760;
-    sun.x = narrow ? w * 0.5 : w * 0.66;
-    sun.y = narrow ? h * 0.28 : h * 0.4;
-    sun.r = narrow ? 18 : 26;
-    const room = narrow ? Math.min(w * 0.47, h * 0.42) : Math.min(w * 0.34, h * 0.9);
-    rx = room / (planets.length + 1.6);
     ryScale = narrow ? 0.42 : 0.36;
+    // On a phone the solar system gets the space above the text (style.css reserves it),
+    // so it never sits on top of the name or the buttons.
+    const first = narrow && hero.querySelector(".hero-inner > *");
+    const space = first ? Math.max(120, first.getBoundingClientRect().top - rect.top - 12) : h;
+    sun.x = narrow ? w * 0.5 : w * 0.66;
+    sun.y = narrow ? space * 0.52 : h * 0.4;
+    sun.r = narrow ? 16 : 26;
+    const room = narrow ? Math.min(w * 0.44, (space * 0.46) / ryScale) : Math.min(w * 0.34, h * 0.9);
+    const outer = Math.max(...planets.map((p) => p.orbit), planets.length);
+    rx = room / (outer + 1.6);
     const count = Math.min(420, Math.round((w * h) / 4200));
     stars = Array.from({ length: count }, () => {
       const z = Math.random();
