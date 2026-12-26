@@ -14,7 +14,7 @@
         <dl class="facts">
           <div><dt>Toolkit</dt><dd>Python, JavaScript, SQL, Linux, digital forensics, threat investigation</dd></div>
           <div><dt>Languages</dt><dd>English, Chinese, Korean</dd></div>
-          <div><dt>Off the keyboard</dt><dd>Inline skating, running, cycling, maths for fun</dd></div>
+          <div><dt>Off the keyboard</dt><dd>Running, cycling, maths for fun</dd></div>
         </dl>
       </div>
     </div>

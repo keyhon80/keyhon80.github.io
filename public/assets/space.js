@@ -26,6 +26,10 @@
   let w = 0, h = 0, dpr = 1, stars = [], sections = [], raf = 0, lastY = window.scrollY, vel = 0, measureTimer = 0;
   const hex = (c) => { const n = parseInt(c.slice(1), 16); return [n >> 16, (n >> 8) & 255, n & 255]; };
   const tint = hex("#7fd6ff");
+  // A faint Milky Way: a diagonal band of fine stars and soft light that drifts with the far layer.
+  const BAND_SPEED = LAYERS[0].speed;
+  let band = [], bandAng = 0, bandLen = 0;
+  function gauss() { let u = 0; while (!u) u = Math.random(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * Math.random()); }
 
   function resize() {
     dpr = Math.min(window.devicePixelRatio || 1, 2); w = window.innerWidth; h = window.innerHeight;
@@ -37,6 +41,14 @@
         stars.push({ x: Math.random() * w, y: Math.random() * h, l: li, a: 0.6 + Math.random() * 0.4, warm: Math.random() < 0.12 });
       }
     });
+    const x0 = -0.08 * w, y0 = 0.92 * h, x1 = 1.08 * w, y1 = 0.08 * h;
+    bandAng = Math.atan2(y1 - y0, x1 - x0); bandLen = Math.hypot(x1 - x0, y1 - y0);
+    const nx = -Math.sin(bandAng), ny = Math.cos(bandAng), spread = 0.055 * Math.hypot(w, h);
+    band = [];
+    for (let i = 0; i < Math.round(total * 2.6); i++) {
+      const u = Math.random(), off = gauss() * spread * (Math.random() < 0.55 ? 0.45 : 1); // a brighter, tighter core
+      band.push({ x: x0 + (x1 - x0) * u + nx * off, y: y0 + (y1 - y0) * u + ny * off, a: 0.25 + Math.random() * 0.5, s: Math.random() < 0.08 ? 1.3 : 0.7 });
+    }
     measure();
   }
   function measure() {
@@ -72,6 +84,7 @@
       g.addColorStop(0, "rgba(" + rgb + "," + a + ")"); g.addColorStop(1, "rgba(" + rgb + ",0)");
       ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
     });
+    drawBand(still ? 0 : y * BAND_SPEED, rgb);
     const v = still ? 0 : Math.max(-20, Math.min(20, vel));
     for (const s of stars) {
       const L = LAYERS[s.l];
@@ -83,6 +96,22 @@
       if (len > 1) ctx.fillRect(s.x, v > 0 ? sy : sy - len, L.size * 0.8, len + L.size);
       else ctx.fillRect(s.x, sy, L.size, L.size);
     }
+    ctx.globalAlpha = 1;
+  }
+
+  // The band repeats every screen height, so it can scroll forever without a seam.
+  function drawBand(by, rgb) {
+    const off = ((by % h) + h) % h;
+    for (const dy of [-off - h, -off, h - off]) {
+      for (const [sy, a0, a1] of [[0.26, 0.07, 0.035], [0.1, 0.13, 0.05]]) { // wide haze, then the brighter core
+        ctx.save(); ctx.translate(w / 2, h / 2 + dy); ctx.rotate(bandAng); ctx.scale(1, sy);
+        const R = bandLen * 0.62, g = ctx.createRadialGradient(0, 0, 0, 0, 0, R);
+        g.addColorStop(0, "rgba(236, 226, 255, " + a0 + ")"); g.addColorStop(0.4, "rgba(" + rgb + ", " + a1 + ")"); g.addColorStop(1, "rgba(" + rgb + ", 0)");
+        ctx.fillStyle = g; ctx.beginPath(); ctx.arc(0, 0, R, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+      }
+    }
+    ctx.fillStyle = "#e8ecff";
+    for (const s of band) { ctx.globalAlpha = s.a * 0.75; ctx.fillRect(s.x, (((s.y - by) % h) + h) % h, s.s, s.s); }
     ctx.globalAlpha = 1;
   }
 

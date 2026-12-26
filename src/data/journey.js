@@ -3,22 +3,6 @@
 // planet: optional. Draws the chapter as a planet in the hero sky (assets/sky.js).
 export const chapters = [
   {
-    id: "j-skates",
-    when: "2027",
-    title: "President, SMUX Skating",
-    org: "Singapore Management University",
-    text: "Leading the 20th executive committee through weekly training, a skating handbook and the club's events, from Skatathon to inline floorball.",
-    photo: { src: "", alt: "", slot: "You leading a club session or event" },
-  },
-  {
-    id: "j-coach",
-    when: "Dec 2026 to now",
-    title: "Skate coach",
-    org: "Part-time job",
-    text: "Teaching beginners the foundations, from moving off to T-stops, and pitching each lesson at what the skater can reach next.",
-    photo: { src: "", alt: "", slot: "You coaching a class" },
-  },
-  {
     id: "j-smu",
     when: "2026 to now",
     title: "BSc Information Systems",
@@ -58,10 +42,10 @@ export const chapters = [
   {
     id: "j-spclubs",
     when: "Apr 2022 to Apr 2023",
-    title: "Vice-President, SP Skates and SP Mixed Martial Arts",
+    title: "Vice-President, SP Mixed Martial Arts",
     org: "Singapore Polytechnic",
-    text: "Ran the Skates Competition 2023 and the MMA AGM 2022, built the skates club's website, and co-ran a bonding camp across clubs.",
-    photo: { src: "", alt: "", slot: "You at the Skates Competition 2023" },
+    text: "Handled the club's administration, organised and ran the Annual General Meeting 2022, and helped run a bonding camp with other clubs.",
+    photo: { src: "", alt: "", slot: "You at an SP Mixed Martial Arts event" },
   },
   {
     id: "j-sp",

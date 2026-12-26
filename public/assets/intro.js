@@ -1,12 +1,12 @@
 // Cinematic intro. The visitor lands on one glowing dot; hovering it (or tapping, or Enter)
 // sets off a Big Bang: a flash and shockwave, a burst of neon fractals and sacred geometry,
-// then the matter settles into a swirling spiral galaxy that a neon inline skater grinds along,
-// before the title appears and the page fades in behind it.
+// then the matter settles into a swirling spiral galaxy, before the title appears and the page
+// fades in behind it.
 //
 // Everything is drawn live in the browser with plain WebGL (no libraries), so it starts at once.
 // The "3D render" look comes from the post-processing: bloom, chromatic aberration, a camera
-// shake and film grain. The skater is an image (assets/intro-skater.svg) drawn into the scene,
-// so it gets the same glow; swap in a rendered PNG by changing data-skater in index.html.
+// shake and film grain. An image can ride a galaxy arm: set data-skater on #intro in index.html
+// to a square transparent PNG or SVG (with no data-skater, the galaxy plays on its own).
 //
 // Plays on the first page load of a visit. Skipped for links to a section (#...) and repeat
 // loads; add ?intro to the address to see it again. Skip button and Esc end it at any time.
@@ -28,7 +28,7 @@
   // Timeline, in seconds after the bang
   const CHARGE = 0.45;  // the dot collapses before it explodes
   const TITLE = 4.9;    // title appears
-  const END = 7.9;      // page fades in
+  const END = 8.8;      // page fades in (the finished galaxy holds for a moment first)
 
   let state = "idle", startAt = 0, raf = 0, R = null, titled = false;
 
@@ -363,7 +363,7 @@ void main(){
 
     // Fewer stars on small or low-power screens
     const small = Math.min(window.innerWidth, window.innerHeight) < 600 || (navigator.hardwareConcurrency || 8) <= 4;
-    const N = small ? 14000 : 30000, NT = 900;
+    const N = small ? 20000 : 42000, NT = 900; // stars in the galaxy
     const seeds = new Float32Array((N + NT) * 4);
     for (let i = 0; i < seeds.length; i++) seeds[i] = Math.random();
     const ptBuf = gl.createBuffer();
@@ -515,7 +515,7 @@ void main(){
       gl.uniformMatrix3fv(pt.u.u_cam, false, cam.gl);
       gl.uniform1f(pt.u.u_trail, 0);
       gl.drawArrays(gl.POINTS, 0, N);
-      const skA = smooth(SK_IN, SK_IN + 0.6, t);
+      const skA = skaterSrc ? smooth(SK_IN, SK_IN + 0.6, t) : 0; // no image, no rider and no trail
       if (skA > 0) { gl.uniform1f(pt.u.u_trail, 1); gl.drawArrays(gl.POINTS, N, NT); }
 
       if (skTex && skA > 0) {

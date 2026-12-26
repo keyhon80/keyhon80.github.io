@@ -49,16 +49,6 @@ export const highlights = [
     photo: { src: "", alt: "", slot: "Your team pitching at the ideathon" },
   },
   {
-    id: "skates",
-    rail: "SMUX Skating",
-    figure: "President",
-    kicker: "SMUX Skating · 2027",
-    title: "Elected with the most votes",
-    text: "Voted onto the 20th SMUX Skating executive committee with the highest number of votes, then chosen as president for the 2027 term. I've been skating for ten years.",
-    color: "#f08cc6",
-    photo: { src: "", alt: "", slot: "You skating, or with the club" },
-  },
-  {
     id: "tisc",
     rail: "TISC",
     figure: "Level 4",

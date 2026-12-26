@@ -50,6 +50,14 @@
       const z = Math.random();
       return { x: Math.random() * w, y: Math.random() * h, z, s: 0.4 + z * 1.2, a: 0.25 + z * 0.65, p: Math.random() * Math.PI * 2 };
     });
+    // A faint Milky Way band from bottom left to top right, behind the solar system
+    const x0 = -0.05 * w, y0 = 0.95 * h, x1 = 1.05 * w, y1 = 0.05 * h;
+    bandAng = Math.atan2(y1 - y0, x1 - x0); bandLen = Math.hypot(x1 - x0, y1 - y0);
+    const nx = -Math.sin(bandAng), ny = Math.cos(bandAng), spread = 0.06 * Math.hypot(w, h);
+    band = Array.from({ length: Math.round(count * 4) }, () => {
+      const u = Math.random(), off = gauss() * spread * (Math.random() < 0.55 ? 0.45 : 1);
+      return { x: x0 + (x1 - x0) * u + nx * off, y: y0 + (y1 - y0) * u + ny * off, a: 0.18 + Math.random() * 0.55, s: Math.random() < 0.07 ? 1.4 : 0.7, warm: Math.random() < 0.25 };
+    });
     place(0);
     if (!running) draw(performance.now());
   }
@@ -66,8 +74,27 @@
     }
   }
 
+  let band = [], bandAng = 0, bandLen = 0;
+  function gauss() { let u = 0; while (!u) u = Math.random(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * Math.random()); }
+  function drawBand() {
+    const px = parallax.x * 5, py = parallax.y * 4;
+    // Three soft layers: a wide violet haze, a bright core, and a dark dust lane down the middle
+    const glow = (scaleY, dy, stops) => {
+      ctx.save(); ctx.translate(w / 2 + px, h / 2 + py); ctx.rotate(bandAng); ctx.translate(0, dy); ctx.scale(1, scaleY);
+      const R = bandLen * 0.6, g = ctx.createRadialGradient(0, 0, 0, 0, 0, R);
+      for (const [o, c] of stops) g.addColorStop(o, c);
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(0, 0, R, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+    };
+    glow(0.3, 0, [[0, "rgba(150, 120, 255, 0.12)"], [0.5, "rgba(90, 120, 230, 0.05)"], [1, "rgba(90, 120, 230, 0)"]]);
+    glow(0.11, 0, [[0, "rgba(255, 236, 246, 0.22)"], [0.45, "rgba(200, 170, 255, 0.09)"], [1, "rgba(200, 170, 255, 0)"]]);
+    glow(0.03, h * 0.012, [[0, "rgba(4, 6, 13, 0.45)"], [0.6, "rgba(4, 6, 13, 0.15)"], [1, "rgba(4, 6, 13, 0)"]]);
+    for (const s of band) { ctx.globalAlpha = s.a; ctx.fillStyle = s.warm ? "#ffe9f4" : "#e8ecff"; ctx.fillRect(s.x + px, s.y + py, s.s, s.s); }
+    ctx.globalAlpha = 1;
+  }
+
   function drawStars(t) {
     const cx = sun.x, cy = sun.y;
+    drawBand();
     for (const s of stars) {
       const px = s.x + parallax.x * s.z * 14, py = s.y + parallax.y * s.z * 10;
       const tw = motion.matches ? 1 : 0.85 + 0.15 * Math.sin(t / 2400 + s.p); // barely-there shimmer

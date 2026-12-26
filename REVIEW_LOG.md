@@ -277,3 +277,13 @@ Daily site reviews. Each entry lives on a `review/YYYY-MM-DD` branch until Key H
 2. Prerender the homepage text at build time for search engines (open since 8 Dec).
 3. Update `og:description` once the new wording settles.
 
+
+## 2026-12-26 (redesign follow-up)
+
+**Context:** Key Hon asked to remove the inline skater and the inline skating parts of the site, and to make it feel more like a galaxy.
+
+**Changed:**
+- Intro: no skater and no light trail (`data-skater` removed, `assets/intro-skater.svg` deleted; `intro.js` draws a rider only when `data-skater` is set). The title line is now "Security · AI". More stars in the galaxy (42,000, or 20,000 on small screens), and the finished galaxy stays on screen about a second longer before the page fades in.
+- Content: removed the SMUX Skating highlight, the SMUX Skating and skate coach journey chapters, SP Skates (the chapter is now SP Mixed Martial Arts only) and inline skating from About.
+- Galaxy feel: a Milky Way band (fine stars, a violet haze, a bright core and a dark dust lane) across the hero sky (`assets/sky.js`), and a softer version that drifts with the scroll backdrop and repeats seamlessly (`assets/space.js`).
+- Checked: `npm run build` passes. Intro frames and the page rendered in headless Chromium at 1440 and 390 px with no console errors.
