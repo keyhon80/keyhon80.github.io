@@ -7,7 +7,7 @@
       <div class="section-head reveal">
         <div class="hud">03 · Work</div>
         <h2 id="work-h">Things I've built</h2>
-        <p>Each planet in the sky at the top is one of these. Security is part of every design, not an afterthought.</p>
+        <p>Each planet in the sky at the top is one of these.</p>
       </div>
       <div class="projects">
         <article v-for="p in projects" :key="p.id" :id="p.id" class="mission project reveal"

@@ -3,11 +3,19 @@
 // planet: optional. Draws the chapter as a planet in the hero sky (assets/sky.js).
 export const chapters = [
   {
+    id: "j-smux",
+    when: "2027",
+    title: "President, SMUX Skating",
+    org: "Singapore Management University",
+    text: "Leading the 20th executive committee for 2027. I put together the work year plan and its five events, including Skatathon, ran a member survey on pricing, events and merchandise, started an inventory log for the club's equipment, and coach new members at training sessions. I also work with the training and safety team on a handbook for new members.",
+    photo: { src: "", alt: "", slot: "You leading a committee meeting or club event" },
+  },
+  {
     id: "j-smu",
     when: "2026 to now",
     title: "BSc Information Systems",
     org: "Singapore Management University, SCIS",
-    text: "Year 1. Aiming for security, AI and fintech engineering, and for Forward Deployed Engineering in the long run.",
+    text: "Year 1, with a GPA of 3.85 for my first term. I'm working towards security, AI and fintech engineering.",
     photo: { src: "", alt: "", slot: "You on campus" },
   },
   {
@@ -15,7 +23,7 @@ export const chapters = [
     when: "2026",
     title: "Hackathons",
     org: "Delta Challenge · Vibe for Good · MuleRun Ideathon",
-    text: "Built Heads Up, a road-safety game you play with your head, and CareCompare, a healthcare cost checker that reached the Vibe for Good semi-finals. Placed 4th of 18 at the MuleRun Ideathon.",
+    text: "Built Heads Up, a road-safety game you play with your head, for the Delta Challenge, and CareCompare, a healthcare cost checker, for Vibe for Good. Pitched an AI agent monitor at the MuleRun Ideathon.",
     photo: { src: "", alt: "", slot: "Your team at one of the hackathons" },
   },
   {
@@ -23,7 +31,7 @@ export const chapters = [
     when: "2023 to now",
     title: "Capture the flag",
     org: "TISC · CDDC · GreyCTF · TryHackMe",
-    text: "A regular in Singapore CTFs, mostly forensics: steganography, memory dumps and malware analysis. TISC 2026 Level 4, CDDC 2024 finalist, TryHackMe Level 12.",
+    text: "I compete in Singapore CTFs, mostly on forensics: steganography, memory dumps and malware analysis. I write up what I learn on Medium.",
     links: [
       { href: "https://medium.com/@thamkeyhon", label: "Writeups on Medium" },
       { href: "https://tryhackme.com/p/Keyhon", label: "TryHackMe" },
@@ -52,7 +60,7 @@ export const chapters = [
     when: "2020 to 2024",
     title: "Diploma in Infocomm Security Management",
     org: "Singapore Polytechnic",
-    text: "GPA 3.71, with the Edusave Certificate of Academic Achievement in 2022 and 2023.",
+    text: "GPA 3.71.",
     photo: { src: "", alt: "", slot: "You at Singapore Polytechnic" },
   },
 ];
