@@ -1,0 +1,32 @@
+// Names the site always shows for some flight-plan nodes, whatever public-map.json says.
+// public-map.json is exported from the private Command Center, where a node can keep its
+// working name. Each export would otherwise bring that name back onto the public site, so
+// these overrides run on every build (and in the dev server) instead of being edited by hand.
+//
+//   id: the node's "id" in public-map.json
+//   title: the public title the site shows
+//   label: optional shorter name for the star chart, where a long title runs into its neighbours
+//   was: older titles to swap for the public one if they appear in a node's text
+
+export const PUBLIC_NAMES = [
+  { id: "bot", title: "Telegram Personal Assistant Bot", label: "Telegram bot", was: ["FlowState Bot", "FlowState bot"] },
+];
+
+export function applyPublicNames(json) {
+  const map = JSON.parse(json);
+  const nodes = Array.isArray(map) ? map : map.nodes || [];
+  for (const rule of PUBLIC_NAMES) {
+    for (const node of nodes) {
+      if (!node || typeof node !== "object") continue;
+      if (node.id === rule.id) {
+        node.title = rule.title;
+        if (rule.label) node.label = rule.label;
+      }
+      for (const key of ["title", "text"]) {
+        if (typeof node[key] !== "string") continue;
+        for (const old of rule.was) node[key] = node[key].split(old).join(rule.title);
+      }
+    }
+  }
+  return JSON.stringify(map, null, 2) + "\n";
+}

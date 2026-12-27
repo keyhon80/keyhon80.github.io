@@ -19,7 +19,7 @@
 
   function init(data) {
     nodes = (Array.isArray(data.nodes) ? data.nodes : []).filter((n) => n && typeof n.id === "string").map((n) => ({
-      id: n.id, title: String(n.title || ""), branch: COLORS[n.branch] ? n.branch : "Ideas", status: STATUS[n.status] ? n.status : "idea",
+      id: n.id, title: String(n.title || ""), label: String(n.label || ""), branch: COLORS[n.branch] ? n.branch : "Ideas", status: STATUS[n.status] ? n.status : "idea",
       star: !!n.star, hub: !!n.hub, x: Number(n.x) || 0, y: Number(n.y) || 0,
       progress: Math.max(0, Math.min(100, Number(n.progress) || 0)), text: String(n.text || ""), feeds: Array.isArray(n.feeds) ? n.feeds : []
     }));
@@ -51,7 +51,7 @@
       const ring = sv("circle", { class: "ring", r: r + 7, stroke: c, transform: "rotate(-90)", "stroke-dasharray": (2 * Math.PI * (r + 7) * n.progress / 100) + " 9999" });
       if (n.progress > 0) g.append(ring);
       g.append(sv("circle", { class: "core", r, fill: c }));
-      const label = sv("text", { x: r + 14, y: 11, "font-size": n.hub ? 34 : 28 }); label.textContent = n.title;
+      const label = sv("text", { x: r + 14, y: 11, "font-size": n.hub ? 34 : 28 }); label.textContent = n.label || n.title;
       g.append(label);
       g.addEventListener("click", () => select(n.id));
       g.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); select(n.id); } });

@@ -14,6 +14,7 @@ My portfolio, built as an experience: a Big Bang intro, a star map where each pl
 - `carecompare/`: the CareCompare hackathon prototype, served at `/carecompare/` (its source is the `public/carecompare/` folder of this repo)
 - `REVIEW_LOG.md`: daily review notes and the queue of next improvements
 - `plan/`: read-only star chart of my public roadmap, rendered from `public-map.json` (`assets/plan.js`)
+- `scripts/public-names.js`: public names that the build puts into `public-map.json`, so a node can keep its working name in the Command Center
 - `public-map.json`: exported from my private Command Center. It holds only nodes marked public, and for each one only the public title, branch, status, progress, position and public text.
 
 ## Design rules
