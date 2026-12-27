@@ -16,8 +16,8 @@ export const projects = [
     planet: { color: "#f0b660", orbit: 2, size: 11 },
   },
   {
-    id: "m-flowstate",
-    name: "FlowState Bot",
+    id: "m-assistant",
+    name: "Telegram Personal Assistant Bot",
     kicker: "Agents · Cloud",
     badge: { text: "Running daily", tone: "live" },
     text: "An always-on Claude agent on a free-tier cloud VM that sends my daily briefs over Telegram: a market digest, Singapore weather and air quality, and my plan for the day.",
@@ -25,7 +25,7 @@ export const projects = [
       "Only allowlisted Telegram accounts can talk to it, and it can run pre-approved commands only.",
       "Secrets live in one env file on the VM, never in code or logs, and tokens are rotated.",
     ],
-    tags: ["Claude Code", "GCP", "Telegram Bot API", "Linux"],
+    tags: ["Claude Code", "Cloud VM", "Telegram Bot API", "Linux"],
     planet: { color: "#7fd6ff", orbit: 1, size: 9 },
   },
   {
