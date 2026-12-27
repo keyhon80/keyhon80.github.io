@@ -7,14 +7,14 @@
 export const highlights = [
   {
     id: "gpa",
-    rail: "GPA",
-    figure: "3.71",
-    count: { to: 3.71, decimals: 2 },
-    kicker: "Diploma GPA · Singapore Polytechnic",
-    title: "Infocomm Security Management, 2020 to 2024",
-    text: "Cumulative GPA for my diploma. Edusave Certificate of Academic Achievement in 2022 and 2023.",
+    rail: "SMU GPA",
+    figure: "3.85",
+    count: { to: 3.85, decimals: 2 },
+    kicker: "Term 1 GPA · Singapore Management University",
+    title: "Information Systems, first term",
+    text: "My GPA for my first term at SMU's School of Computing and Information Systems.",
     color: "#7fd6ff",
-    photo: { src: "", alt: "", slot: "You at your Singapore Polytechnic graduation" },
+    photo: { src: "", alt: "", slot: "You at SMU, in class or on campus" },
   },
   {
     id: "ceh",
@@ -65,6 +65,7 @@ export const alsoAwards = [
   { what: "Semi-finalist", where: "Vibe for Good hackathon, with CareCompare", when: "2026" },
   { what: "1st runner-up", where: "SP S.E.E.D Code League", when: "2021" },
   { what: "Magnet Certified Forensic Examiner", where: "Magnet Forensics", when: "2023" },
+  { what: "Edusave Certificate of Academic Achievement", where: "MOE", when: "2022 and 2023" },
   { what: "Edusave Scholarship", where: "MOE", when: "2017 to 2019" },
   { what: "EAGLES, Student Leaders and Colours Awards", where: "Evergreen Secondary", when: "2019" },
 ];

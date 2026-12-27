@@ -15,7 +15,7 @@ export const chapters = [
     when: "2026 to now",
     title: "BSc Information Systems",
     org: "Singapore Management University, SCIS",
-    text: "Year 1, with a GPA of 3.85 for my first term. I'm working towards security, AI and fintech engineering.",
+    text: "Year 1. I'm working towards security, AI and fintech engineering.",
     photo: { src: "", alt: "", slot: "You on campus" },
   },
   {
@@ -60,7 +60,7 @@ export const chapters = [
     when: "2020 to 2024",
     title: "Diploma in Infocomm Security Management",
     org: "Singapore Polytechnic",
-    text: "GPA 3.71.",
+    text: "Where I first studied cyber security.",
     photo: { src: "", alt: "", slot: "You at Singapore Polytechnic" },
   },
 ];
