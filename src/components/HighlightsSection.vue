@@ -64,7 +64,8 @@ let watchActive = null, watchCount = null;
 const hasPhoto = (h) => !!(h.photo && (h.photo.src || (showPhotoSlots && h.photo.slot)));
 
 // Long words get a smaller size so they always fit on one line (cqi = % of the text column's width).
-const figSize = (h) => Math.min(30, 165 / Math.max(h.figure.length, 1)).toFixed(1) + "cqi";
+// figScale in the data shrinks a figure with wide letters, such as one in capitals.
+const figSize = (h) => (Math.min(30, 165 / Math.max(h.figure.length, 1)) * (h.figScale || 1)).toFixed(1) + "cqi";
 
 // What each big figure shows right now. Counting numbers start at 0 just before they scroll in.
 const shown = ref(highlights.map((h) => h.figure));

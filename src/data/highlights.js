@@ -28,6 +28,17 @@ export const highlights = [
     photo: { src: "", alt: "", slot: "You with the certificate, or at a security lab or workshop" },
   },
   {
+    id: "standcon",
+    rail: "STANDCon",
+    figure: "STANDCon",
+    figScale: 0.88,
+    kicker: "Conference talk · 2024",
+    title: "AI Network Watcher, our final-year project",
+    text: "I presented our Singapore Polytechnic final-year project, AI Network Watcher, at STANDCon 2024.",
+    color: "#f08cc6",
+    photo: { src: "", alt: "", slot: "You presenting at STANDCon 2024" },
+  },
+  {
     id: "cddc",
     rail: "CDDC",
     figure: "Finalist",

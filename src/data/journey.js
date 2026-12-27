@@ -60,7 +60,7 @@ export const chapters = [
     when: "2020 to 2024",
     title: "Diploma in Infocomm Security Management",
     org: "Singapore Polytechnic",
-    text: "Where I first studied cyber security.",
+    text: "Where I first studied cyber security. I presented our final-year project, AI Network Watcher, at STANDCon 2024.",
     photo: { src: "", alt: "", slot: "You at Singapore Polytechnic" },
   },
 ];
