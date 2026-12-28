@@ -297,3 +297,13 @@ Daily site reviews. Each entry lives on a `review/YYYY-MM-DD` branch until Key H
   - Bot name sticks: `scripts/public-names.js` sets the public title of node `bot` in `public-map.json` on every build and in the dev server, and swaps the old name out of any node text. Tested by putting "FlowState Bot" back in the source file: the built file and the dev server both served the new name. Command Center and the bot are untouched. Old commits are left as they are.
   - The longer name ran into "Meridian" on the star chart, so the chart shows a short label, "Telegram bot" (new optional `label` field in `plan.js`). The detail panel and the list use the full name.
   - The flight plan's menu still pointed at the old sections (`#missions`, `#ctf`). It now reads Highlights, Journey, Work, Flight plan, Contact, like the home page.
+
+
+## 2026-12-28 (Meridian card wording)
+
+**Context:** Key Hon picked this fix from a review of his projects. Two lines on the Meridian card said more than is built.
+
+**Changed:**
+- "Rate limits and a hard spend cap, so a public demo can't run up a bill" is now "The relay accepts only approved models, short plain-text chats and capped replies, so stray requests can't run up a bill". There is no public demo, and the relay's code does enforce those limits.
+- "every decision goes into a hash-chained audit trail" is now "every run is logged and reviewed". The hash-chained journal is only in Meridian Alpha's plan and isn't built. Orders do go through risk limits in code, and each run writes a dated journal that the daily and weekly reviews read.
+- Built on `review/experience-redesign`, so merging this branch brings in the redesign too. The live site's old Missions card goes away when the redesign is merged.

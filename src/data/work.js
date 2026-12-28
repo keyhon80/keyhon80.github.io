@@ -9,8 +9,8 @@ export const projects = [
     text: "An AI-assisted stock analysis and charting platform with live market data and a Claude analysis desk.",
     points: [
       "The Anthropic key never reaches the browser: requests go through a Cloudflare Worker relay.",
-      "Rate limits and a hard spend cap, so a public demo can't run up a bill.",
-      "A paper-trading agent sits behind a rule-enforced risk gate, and every decision goes into a hash-chained audit trail.",
+      "The relay accepts only approved models, short plain-text chats and capped replies, so stray requests can't run up a bill.",
+      "A separate paper-trading agent can only place orders that pass risk limits written in code, and every run is logged and reviewed.",
     ],
     tags: ["Claude API", "Cloudflare Workers", "JavaScript"],
     planet: { color: "#f0b660", orbit: 2, size: 11 },
