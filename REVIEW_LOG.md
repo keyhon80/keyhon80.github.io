@@ -307,3 +307,8 @@ Daily site reviews. Each entry lives on a `review/YYYY-MM-DD` branch until Key H
 - "Rate limits and a hard spend cap, so a public demo can't run up a bill" is now "The relay accepts only approved models, short plain-text chats and capped replies, so stray requests can't run up a bill". There is no public demo, and the relay's code does enforce those limits.
 - "every decision goes into a hash-chained audit trail" is now "every run is logged and reviewed". The hash-chained journal is only in Meridian Alpha's plan and isn't built. Orders do go through risk limits in code, and each run writes a dated journal that the daily and weekly reviews read.
 - Built on `review/experience-redesign`, so merging this branch brings in the redesign too. The live site's old Missions card goes away when the redesign is merged.
+
+## 2026-12-28 cache fix
+- After the redesign went live, Key Hon's browser showed the new page with the old `assets/style.css` it had saved, so the highlights rendered as plain lists. The files in `public/assets` keep the same URL on every deploy.
+- `vite.config.js` now adds `?v=<content hash>` to every stylesheet and script that `index.html` and `plan/index.html` load, and to the `game.js` URL in `ship-loader.js`. A changed file gets a new URL, so no browser mixes old and new files again.
+- Checked: build passes; served `dist/`, home page and `/plan/` load with no errors or 404s, ship mode loads the versioned `game.js`, highlights render styled.
