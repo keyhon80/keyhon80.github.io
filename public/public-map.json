@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated": "2026-11-25",
+  "generated": "2026-12-29",
   "branches": {
     "Security": "Security skills",
     "Trading": "Trading",
@@ -21,7 +21,7 @@
       "x": 1210,
       "y": 620,
       "progress": 0,
-      "text": "Research and demos on attacking and defending AI systems, starting with LLM and agent security.",
+      "text": "Research and demos on attacking and defending AI systems. First up: notebooks for FGSM evasion attacks and label-flipping data poisoning, each paired with a defence.",
       "feeds": [
         "jobs"
       ]
@@ -52,7 +52,7 @@
       "x": -90,
       "y": 460,
       "progress": 40,
-      "text": "An always-on Claude agent on a free cloud VM that sends my daily briefs over Telegram.",
+      "text": "An always-on Claude agent on a free-tier cloud VM that sends my daily briefs over Telegram: a market digest, Singapore weather and air quality, and my plan for the day.",
       "feeds": [
         "github"
       ]
@@ -80,7 +80,7 @@
       "x": 620,
       "y": 200,
       "progress": 0,
-      "text": "Regular practice, from picoCTF and OverTheWire up to Hack The Box.",
+      "text": "Regular practice, mostly forensics: steganography, memory dumps and malware analysis, on TryHackMe and in Singapore CTFs.",
       "feeds": [
         "hackathons"
       ]
@@ -95,7 +95,7 @@
       "x": 230,
       "y": 590,
       "progress": 0,
-      "text": "Public repos with setup guides and no secrets in the history.",
+      "text": "Public repos for my projects, including Heads Up and CareCompare, with setup guides and no secrets in the history.",
       "feeds": [
         "resume"
       ]
@@ -110,9 +110,10 @@
       "x": 630,
       "y": 420,
       "progress": 0,
-      "text": "Competing in Singapore CTFs and hackathons, and writing up what I learn.",
+      "text": "Singapore CTFs and hackathons, including TISC, CDDC, GreyCTF, the Delta Challenge, Vibe for Good and the MuleRun Ideathon.",
       "feeds": [
-        "resume"
+        "resume",
+        "writeups"
       ]
     },
     {
@@ -125,7 +126,7 @@
       "x": 640,
       "y": 930,
       "progress": 0,
-      "text": "Looking for internships in security, AI or fintech engineering.",
+      "text": "Looking for a summer 2027 internship in security, AI or fintech engineering.",
       "feeds": [
         "jobs"
       ]
@@ -192,15 +193,15 @@
     },
     {
       "id": "site",
-      "title": "This site",
+      "title": "keyhon.me",
       "branch": "Proof",
-      "status": "next",
+      "status": "active",
       "star": false,
       "hub": false,
       "x": 900,
       "y": 640,
       "progress": 0,
-      "text": "My portfolio, hosted on GitHub Pages at keyhon80.github.io.",
+      "text": "My portfolio at keyhon.me, built with Vue and hosted on GitHub Pages.",
       "feeds": [
         "resume"
       ]
@@ -215,7 +216,7 @@
       "x": 1210,
       "y": 290,
       "progress": 0,
-      "text": "President of the SMUX Skating executive committee for 2027.",
+      "text": "Leading the 20th SMUX Skating executive committee for 2027: planning the year and its events, running a member survey, and coaching new members.",
       "feeds": [
         "resume"
       ]
@@ -245,7 +246,7 @@
       "x": 90,
       "y": 750,
       "progress": 0,
-      "text": "Writeups of CTF challenges and projects on Medium.",
+      "text": "What I learn from CTF challenges and projects, written up on Medium.",
       "feeds": [
         "resume"
       ]

@@ -35,6 +35,8 @@
   // column inside its tier. Stars can be dragged; let go and they spring back to their place.
   const TIER = { Languages: 0, Trading: 0, Security: 0, Leadership: 0, Ideas: 0, Builds: 1, Proof: 2, Career: 4 };
   const TIER_ORDER = ["Leadership", "Languages", "Ideas", "Trading", "Security"]; // left to right in the top tier
+  // Where a star goes in its row, when it matters more than where its links come from.
+  const ROW_PLACE = { site: "middle", writeups: "end" };
   const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   let sim = null;
 
@@ -70,16 +72,28 @@
       edges.push({ a: n, b: m, base, flow });
     }
 
+    // Each tier looks like a stage of the sky: skill areas are small planets, builds and proof of
+    // work are stars, the résumé is a galaxy, and where it all ends up is a black hole.
+    const shade = sv("radialGradient", { id: "planet-shade", cx: "32%", cy: "30%", r: "75%" });
+    shade.append(sv("stop", { offset: "0%", "stop-color": "#fff", "stop-opacity": "0.55" }), sv("stop", { offset: "38%", "stop-color": "#fff", "stop-opacity": "0" }), sv("stop", { offset: "100%", "stop-color": "#000", "stop-opacity": "0.6" }));
+    const disk = sv("linearGradient", { id: "bh-disk", x1: "0", y1: "0", x2: "1", y2: "0" });
+    disk.append(sv("stop", { offset: "0%", "stop-color": "#ff8a78" }), sv("stop", { offset: "50%", "stop-color": "#ffd9a0" }), sv("stop", { offset: "100%", "stop-color": "#8ea0ff" }));
+    const bh = sv("radialGradient", { id: "bh-glow" });
+    bh.append(sv("stop", { offset: "0%", "stop-color": "#000", "stop-opacity": "1" }), sv("stop", { offset: "42%", "stop-color": "#000", "stop-opacity": "1" }),
+      sv("stop", { offset: "50%", "stop-color": "#ffc98a", "stop-opacity": "0.85" }), sv("stop", { offset: "66%", "stop-color": "#ff8a78", "stop-opacity": "0.32" }), sv("stop", { offset: "100%", "stop-color": "#ff8a78", "stop-opacity": "0" }));
+    const gg = sv("radialGradient", { id: "galaxy-glow" });
+    gg.append(sv("stop", { offset: "0%", "stop-color": "#dfe4ff", "stop-opacity": "0.55" }), sv("stop", { offset: "35%", "stop-color": "#8ea0ff", "stop-opacity": "0.25" }), sv("stop", { offset: "100%", "stop-color": "#8ea0ff", "stop-opacity": "0" }));
+    defs.append(shade, disk, bh, gg);
     for (const n of nodes) {
-      const r = n.hub ? 12 : n.star ? 9 : 7, c = color(n.branch);
-      const g = sv("g", { class: "star", tabindex: "0", role: "button", "data-id": n.id });
+      const kind = n === hub ? "galaxy" : n.tier === 5 ? "hole" : n.tier === 0 ? "planet" : "sun";
+      const r = kind === "galaxy" ? 26 : kind === "hole" ? 15 : kind === "planet" ? (n.star ? 9 : 7.5) : (n.star ? 8 : 7), c = color(n.branch);
+      const g = sv("g", { class: "star " + kind, tabindex: "0", role: "button", "data-id": n.id });
       g.setAttribute("aria-label", n.title + ", " + (branches[n.branch] || n.branch) + ", " + statusLine(n));
-      g.append(sv("circle", { r: r * 2.6, fill: c, opacity: n.hub ? 0.18 : 0.12, class: "halo" }));
-      if (n.progress > 0) g.append(sv("circle", { class: "ring", r: r + 4, stroke: c, transform: "rotate(-90)", "stroke-dasharray": (2 * Math.PI * (r + 4) * n.progress / 100) + " 9999" }));
-      g.append(sv("circle", { class: "core", r, fill: c }));
+      // reach is how far the drawing spreads from its centre; labels and spacing go by it.
+      const reach = drawBody(g, kind, r, c, n);
       const label = sv("text", { y: 5 }); label.textContent = n.label || n.title;
       g.append(label);
-      Object.assign(n, { g, label, r, vx: 0, vy: 0, fixed: false, lw: 0, ph: (hashStr(n.id) % 628) / 100 });
+      Object.assign(n, { g, label, r: reach, kind, vx: 0, vy: 0, fixed: false, lw: 0, ph: (hashStr(n.id) % 628) / 100 });
       g.addEventListener("click", () => { if (sim && sim.justDragged) { sim.justDragged = false; return; } select(n.id); });
       g.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); select(n.id); } });
       g.addEventListener("pointerenter", () => hot(n.id));
@@ -94,6 +108,51 @@
     if (document.fonts) document.fonts.ready.then(() => layout(false));
     if (window.ResizeObserver) new ResizeObserver(() => { if ((chart.clientWidth || 0) !== sim.cw) layout(false); }).observe(chart);
     if (window.IntersectionObserver) new IntersectionObserver((es) => { sim.visible = es[0].isIntersecting; }).observe(chart);
+  }
+
+  function drawBody(g, kind, r, c, n) {
+    let reach = r;
+    if (kind === "planet") {
+      g.append(sv("circle", { r: r * 2.4, fill: c, opacity: 0.1, class: "halo" }));
+      const tilt = -18 - (hashStr(n.id) % 20), ringed = hashStr(n.id) % 2 === 0;
+      if (ringed) g.append(sv("path", { class: "planet-ring", d: ringArc(r, tilt, false), stroke: c, transform: "rotate(" + tilt + ")" }));
+      g.append(sv("circle", { class: "core", r, fill: c }), sv("circle", { r, fill: "url(#planet-shade)", "pointer-events": "none" }));
+      if (ringed) g.append(sv("path", { class: "planet-ring", d: ringArc(r, tilt, true), stroke: c, transform: "rotate(" + tilt + ")" }));
+      reach = ringed ? r * 1.8 : r + 2;
+    } else if (kind === "sun") {
+      const s = r * 2.3;
+      g.append(sv("circle", { r: r * 2.6, fill: c, opacity: 0.14, class: "halo" }));
+      g.append(sv("path", { class: "sparkle", fill: c, d: "M0 " + -s + " Q0 0 " + s + " 0 Q0 0 0 " + s + " Q0 0 " + -s + " 0 Q0 0 0 " + -s + "Z" }));
+      g.append(sv("circle", { class: "core", r: r * 0.62, fill: "#fff" }));
+      reach = s * 0.8;
+    } else if (kind === "galaxy") {
+      g.append(sv("circle", { r: r * 1.5, fill: "url(#galaxy-glow)", class: "halo" }));
+      const arms = sv("g", { class: "arms" });
+      // Two spiral arms of small stars around a bright core.
+      for (let arm = 0; arm < 2; arm++) for (let i = 0; i < 26; i++) {
+        const t = i / 25, a = arm * Math.PI + t * Math.PI * 2.3, rad = 5 + t * r * 1.05;
+        const jitter = ((hashStr(n.id + arm + i) % 100) / 100 - 0.5) * 3;
+        arms.append(sv("circle", { cx: (Math.cos(a) * (rad + jitter)).toFixed(2), cy: (Math.sin(a) * (rad + jitter) * 0.78).toFixed(2), r: (2.3 - t * 1.5).toFixed(2), fill: i % 4 ? c : "#fff", opacity: (1 - t * 0.6).toFixed(2) }));
+      }
+      g.append(arms, sv("circle", { r: 9, fill: "#cfd7ff", opacity: 0.35 }), sv("circle", { class: "core", r: 5.5, fill: "#fff" }));
+      reach = 5 + r * 1.1;
+    } else {
+      // A dark centre ringed by bent light, with a glowing disk of matter spiralling in.
+      g.append(sv("circle", { r: r * 2.3, fill: "url(#bh-glow)", class: "halo" }));
+      g.append(sv("ellipse", { class: "disk", rx: r * 2.5, ry: r * 0.42, transform: "rotate(-10)", stroke: "url(#bh-disk)" }));
+      g.append(sv("circle", { r: r + 2, fill: "none", stroke: "#ffe2b8", "stroke-width": 2, opacity: 0.95 }));
+      g.append(sv("circle", { class: "core", r, fill: "#000" }));
+      g.append(sv("path", { class: "disk front", d: "M" + (-r * 2.5) + " 0 A" + r * 2.5 + " " + r * 0.42 + " 0 0 0 " + r * 2.5 + " 0", transform: "rotate(-10)", stroke: "url(#bh-disk)" }));
+      reach = r * 2.4;
+    }
+    if (n.progress > 0) { g.append(sv("circle", { class: "ring", r: r + 5, stroke: c, transform: "rotate(-90)", "stroke-dasharray": (2 * Math.PI * (r + 5) * n.progress / 100) + " 9999" })); reach = Math.max(reach, r + 6); }
+    return reach;
+  }
+
+  // Half of a planet's tilted ring: the back half is drawn under the planet, the front half over it.
+  function ringArc(r, tilt, front) {
+    const rx = r * 1.9, ry = r * 0.5;
+    return "M" + (-rx) + " 0 A" + rx + " " + ry + " 0 0 " + (front ? 0 : 1) + " " + rx + " 0";
   }
 
   // How many stars of the same list feed into this one, directly or through others.
@@ -119,7 +178,7 @@
     const fs = Math.round(14 / Math.max(s, 0.8));
     for (const n of nodes) n.label.setAttribute("font-size", n.hub ? fs + 3 : fs);
     measure();
-    const ROW = fs * 2.9, GAP = fs * 2.2, COLGAP = fs * 2.4, TOP = fs * 3.4;
+    const ROW = fs * 2.9, GAP = fs * 2.2, COLGAP = fs * 1.7, TOP = fs * 3.4;
     sim.nameLayer.replaceChildren(); sim.names = [];
 
     // Group the stars of each tier into columns, one per area (in a set order for the top tier).
@@ -140,6 +199,10 @@
         const feeders = (n) => nodes.filter((m) => m.tier < t && m.feeds.includes(n.id) && m.tx != null);
         const bary = (n) => { const f = feeders(n); return f.length ? f.reduce((v, m) => v + m.tx, 0) / f.length : 0; };
         cols = inTier.map((n, i) => ({ b: n.branch, stars: [n], k: bary(n), i })).sort((p, q) => p.k - q.k || p.i - q.i);
+        const ends = cols.filter((c) => ROW_PLACE[c.stars[0].id] === "end"), mids = cols.filter((c) => ROW_PLACE[c.stars[0].id] === "middle");
+        cols = cols.filter((c) => !ends.includes(c) && !mids.includes(c));
+        cols.splice(Math.ceil((cols.length + ends.length) / 2) - (ends.length ? 0 : 0), 0, ...mids);
+        cols.push(...ends);
       }
       cols.forEach((c) => { c.w = Math.max(...c.stars.map(span)); c.h = c.stars.length; });
       // Wrap columns onto more lines if they don't fit across (on a phone).

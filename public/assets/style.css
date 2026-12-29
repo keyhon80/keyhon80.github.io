@@ -392,6 +392,15 @@ html.ship-mode [data-spawn].breach { box-shadow: 0 0 26px -6px var(--breach); bo
 .chart .star circle.core { stroke: rgba(255,255,255,.85); stroke-width: 1; }
 .chart .star text { fill: var(--ink); font-family: var(--font-body); font-weight: 500; paint-order: stroke; stroke: rgba(4, 7, 16, 0.9); stroke-width: 4px; stroke-linejoin: round; }
 .chart .star .ring { fill: none; stroke-width: 2; opacity: .9; }
+.chart .planet-ring { fill: none; stroke-width: 1.6; opacity: .75; }
+.chart .sun .sparkle { transform-box: fill-box; transform-origin: center; animation: plan-twinkle 3.2s ease-in-out infinite; }
+.chart .galaxy .arms { animation: plan-spin 38s linear infinite; }
+.chart .hole .disk { fill: none; stroke-width: 3.4; opacity: .95; }
+.chart .hole .halo { animation: plan-pulse 4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes plan-twinkle { 0%, 100% { transform: scale(1); opacity: .95; } 50% { transform: scale(.78); opacity: .7; } }
+@keyframes plan-spin { to { transform: rotate(360deg); } }
+@keyframes plan-pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.1); } }
+@media (prefers-reduced-motion: reduce) { .chart .sun .sparkle, .chart .galaxy .arms, .chart .hole .halo { animation: none; } }
 .chart .star:focus { outline: none; }
 .chart .star:focus-visible circle.core, .chart .star.sel circle.core { stroke: var(--accent); stroke-width: 3; }
 .chart .star.dim { opacity: .6; } /* keeps faded labels at 5:1+ contrast */
