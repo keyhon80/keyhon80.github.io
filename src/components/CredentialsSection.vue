@@ -7,7 +7,8 @@
         <h2 id="credentials-h">Certifications and training</h2>
       </div>
       <ul class="cred-list reveal">
-        <li v-for="c in certs" :key="c.name" data-spawn>
+        <li v-for="c in certs" :key="c.name" :class="{ 'has-img': c.img }" data-spawn>
+          <img v-if="c.img" class="cert-img" :src="c.img.src" :alt="c.img.alt" loading="lazy" decoding="async">
           <b>{{ c.name }}</b>
           <span>{{ c.issuer }} · {{ c.when }}</span>
           <a v-if="c.href" :href="c.href" target="_blank" rel="noopener">{{ c.label }} <span aria-hidden="true">&#8599;</span><span class="vh"> (opens in a new tab)</span></a>

@@ -1,5 +1,6 @@
 // Projects. Each one is also a planet in the hero sky (assets/sky.js reads data-planet from the page).
 // Links to demos and source open in a new tab, so the portfolio stays open behind them.
+// shot: an optional screenshot (about 1200px wide, in public/assets/shots/).
 export const projects = [
   {
     id: "m-meridian",
@@ -42,6 +43,7 @@ export const projects = [
       { href: "https://keyhon.me/heads-up/", label: "Play the game" },
       { href: "https://github.com/keyhon80/heads-up", label: "Source" },
     ],
+    shot: { src: "assets/shots/heads-up.jpg", alt: "Heads Up start screen: a street crossing with a traffic light, and the Start button" },
     tags: ["MediaPipe", "JavaScript", "Game design"],
     planet: { color: "#f08cc6", orbit: 6, size: 7 },
   },
@@ -55,6 +57,7 @@ export const projects = [
       { href: "carecompare/", label: "Try the prototype" },
       { href: "https://github.com/keyhon80/keyhon80.github.io/tree/main/public/carecompare", label: "Source" },
     ],
+    shot: { src: "assets/shots/carecompare.jpg", alt: "CareCompare home page: a treatment and region search, and subsidy schemes with their prices" },
     tags: ["AI for good", "JavaScript", "Leaflet"],
     planet: { color: "#6fd3a0", orbit: 5, size: 8 },
   },

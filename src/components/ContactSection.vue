@@ -10,11 +10,11 @@
     <div class="comms">
       <a class="panel reveal link" href="https://www.linkedin.com/in/key-hon-tham/" rel="me noopener" style="--c:#7fd6ff">
         <span class="peek" aria-hidden="true">
-          <!-- To use a real photo later: drop it in assets/ and swap this span for <img class="avatar" src="assets/profile.jpg" alt=""> -->
-          <span class="avatar">KH</span>
+          <img class="avatar" :src="photo" alt="">
           <span class="peek-title">Tham Key Hon</span>
           <span class="peek-sub">Information Systems @ SMU</span>
         </span>
+        <img class="face" :src="photo" alt="Tham Key Hon" width="48" height="48" loading="lazy" decoding="async">
         <span>LinkedIn</span><b>Connect</b><small>in/key-hon-tham</small>
       </a>
       <a class="panel reveal link" href="https://github.com/keyhon80" rel="me noopener" style="--c:#6fd3a0">
@@ -53,3 +53,8 @@
     </div>
   </section>
 </template>
+
+<script setup>
+// A plain path (not an import), so the photo is served from public/assets/photos/ as it is.
+const photo = "assets/photos/key-hon.jpg";
+</script>

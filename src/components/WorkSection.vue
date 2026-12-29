@@ -17,6 +17,9 @@
             <div class="kicker">{{ p.kicker }}</div>
             <h3><span class="planet" aria-hidden="true"></span>{{ p.name }}</h3>
             <span class="badge" :class="p.badge.tone">{{ p.badge.text }}</span>
+            <figure v-if="p.shot" class="shot">
+              <img :src="p.shot.src" :alt="p.shot.alt" loading="lazy" decoding="async" width="1200" height="750">
+            </figure>
           </header>
           <div class="project-body">
             <p>{{ p.text }}</p>

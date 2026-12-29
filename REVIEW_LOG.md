@@ -327,3 +327,11 @@ Daily site reviews. Each entry lives on a `review/YYYY-MM-DD` branch until Key H
 - Checked at 1440 and 390 px: no overlaps, nothing outside the frame, drag and click work, no errors.
 - Second follow-up (29 Dec): "This site" is now "keyhon.me", in the middle of Proof of work, with Writeups on the right. CTFs & hackathons now also feeds Writeups. Each tier has its own look: skill areas are small planets (some ringed), builds, proof of work and the career pipeline are twinkling stars, the résumé is a slowly turning spiral galaxy, and Where I'm heading is a black hole with a glowing disk. The page's intro line explains the stages.
 - Descriptions refreshed to match the rest of the site (SMUX Skating, CTF practice, CTFs & hackathons, Writeups, GitHub projects, Adversarial AI research, Telegram bot, Internships, keyhon.me, now In flight). These, the new link and the name all live in `scripts/public-names.js` too, so a new Command Center export doesn't undo them. `public-map.json` is dated 2026-12-29.
+
+## 2026-12-29 screenshots, certificate image and headshot
+- Work: Heads Up shows its start screen (captured from the heads-up repo running locally, camera off) and CareCompare shows the home page screenshot already in `public/carecompare/screenshots/`. Both sit under the project's name, in `public/assets/shots/`. Meridian is kept private, and the Telegram bot, Agent Containment Monitor and Adversarial AI lab have no public screen, so they have none yet.
+- Credentials: Magnet Certified Forensics Examiner shows its badge and the "awarded to" part of the certificate, taken from the PDF the site already links to. The crop leaves out the dates, the signature and the footer; the certificate has no ID number. `public/assets/certs/mcfe.jpg`.
+- Not found: a CEH Master badge (the verify page shows credential details, so it wasn't captured), an AI Ethics and Governance certificate, and the Alibaba Cloud certificate (its linked image wouldn't load, so that link may be broken).
+- Contact: Key Hon's headshot is now the LinkedIn card's photo, both in the hover card and as a small round photo on the card itself (hover cards are hidden on touch screens). `public/assets/photos/key-hon.jpg`, 480px.
+- All images were re-saved as JPEG with no EXIF or other metadata.
+- Checked at 1440 and 390 px: images load, no errors, no sideways scroll.
