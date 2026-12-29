@@ -312,3 +312,12 @@ Daily site reviews. Each entry lives on a `review/YYYY-MM-DD` branch until Key H
 - After the redesign went live, Key Hon's browser showed the new page with the old `assets/style.css` it had saved, so the highlights rendered as plain lists. The files in `public/assets` keep the same URL on every deploy.
 - `vite.config.js` now adds `?v=<content hash>` to every stylesheet and script that `index.html` and `plan/index.html` load, and to the `game.js` URL in `ship-loader.js`. A changed file gets a new URL, so no browser mixes old and new files again.
 - Checked: build passes; served `dist/`, home page and `/plan/` load with no errors or 404s, ship mode loads the versioned `game.js`, highlights render styled.
+
+## 2026-12-29 flight plan chart and checker name
+- Key Hon's ask: make the flight plan chart flow more smoothly, make it dynamic and draggable, and sort the stars into their areas.
+- `assets/plan.js` chart rewritten. Each area (branch) has its own direction around the résumé, which stays at the centre, with a soft glow and the area's name. A small physics loop keeps stars near their area, pulls linked stars together and keeps stars and labels from overlapping or leaving the frame. Labels sit on the outer side of each star.
+- Links are curves, with a slow moving dash showing which way each one feeds. Stars drift slightly. Both stop for people who ask their system for reduced motion.
+- Stars can be dragged with a mouse or a finger; the others react, and the dragged star settles back into its area when let go. A click without moving still selects the star. The page's touch scrolling still works outside the stars.
+- Phones now show every label (the old rule hid them), and the chart is 540px tall there.
+- Removed the name "itsa10but": the node's text now says "a résumé evidence checker that a friend built", and its id is "applications". `scripts/public-names.js` applies both on every build, so a new Command Center export can't bring the name back.
+- Checked: build passes, no console errors or 404s at 1440 and 390 px, no label overlaps, nothing outside the frame, drag and click both work.

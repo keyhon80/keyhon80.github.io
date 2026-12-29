@@ -131,7 +131,7 @@
       ]
     },
     {
-      "id": "itsa10but",
+      "id": "applications",
       "title": "Evidence-checked applications",
       "branch": "Career",
       "status": "next",
@@ -140,7 +140,7 @@
       "x": 1210,
       "y": 770,
       "progress": 0,
-      "text": "I check every application against the job post with itsa10but, a résumé evidence checker built by a friend.",
+      "text": "I check every application against the job post with a résumé evidence checker that a friend built.",
       "feeds": [
         "internships"
       ]
